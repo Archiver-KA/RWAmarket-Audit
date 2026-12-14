@@ -2,6 +2,27 @@
 
 This archive contains the internal RWAmarket audit reports and their supporting evidence. The consolidated status date is **14 December 2026 (ICT)**.
 
+## Executive summary
+
+**Release decision** · Hold real-funds trading and production governor authority. The three High findings concern funded settlement, proposal-wide voting snapshots, and price validation. A standalone vesting release has separate gates for revocation accounting and schedule timing. [Release gates](reports/FINAL_AUDIT_REPORT.md#5-release-gates-and-next-decision)
+
+**Build and test status** · All dependency imports resolve. The full offline build stops at parser errors in `InsuranceFund.sol`, `PriceOracle.sol`, and `RFQAggregator.sol`. The independent build covers 35 repository Solidity files. Its nine test suites recorded **40 passes and one failure**, the VLP share-unit mismatch. [Build log](evidence/final-offline-trial/full-build.log) · [Test log](evidence/final-offline-trial/independent-tests.log)
+
+## Severity matrix
+
+The consolidated register contains **18 open findings**, including 15 confirmed and three potential findings. The counts use the Round 2 severity and evidence classifications. [Findings and evidence](reports/ROUND_2_AUDIT.md#5-findings-and-evidence)
+
+| Severity | Confirmed | Potential | Total | Finding IDs |
+| --- | ---: | ---: | ---: | --- |
+| Critical | 0 | 0 | 0 | — |
+| High | 3 | 0 | 3 | H-01 to H-03 |
+| Medium | 8 | 2 | 10 | REL-02, M-01 to M-09 |
+| Low | 3 | 1 | 4 | L-01 to L-03, R2-01 |
+| Informational | 1 | 0 | 1 | REL-01 |
+| **Total** | **15** | **3** | **18** | |
+
+REL-01 is informational in the security register and blocks the full build. REL-02 blocks an integrated release until deployment wiring is verified. H-02 carries High impact if the governor receives production authority. [Consolidated register](reports/FINAL_AUDIT_REPORT.md#4-consolidated-findings)
+
 ## Reports
 
 | Report | What you will find |
