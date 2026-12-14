@@ -1,0 +1,58 @@
+{
+    "exitcode": 1,
+    "test_results": {
+        "test/MarginSymbolic.t.sol:MarginSymbolic": [
+            {
+                "name": "check_authorizedWritesRemainAccountScoped(uint64,uint64)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    3,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.30862940000224626,
+                    0.3085414999986824,
+                    7.76999986555893e-05
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_classificationAtFixedMaintenance(uint32)",
+                "exitcode": 2,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    6,
+                    2,
+                    0
+                ],
+                "time": [
+                    14.13229290000163,
+                    0.6881102000006649,
+                    13.444176099998003
+                ],
+                "num_bounded_loops": 0
+            },
+            {
+                "name": "check_zeroMaintenanceHasNoRisk(uint64)",
+                "exitcode": 0,
+                "num_models": 0,
+                "models": [],
+                "num_paths": [
+                    2,
+                    1,
+                    0
+                ],
+                "time": [
+                    0.41772710000077495,
+                    0.41765790000135894,
+                    5.370000144466758e-05
+                ],
+                "num_bounded_loops": 0
+            }
+        ]
+    }
+}

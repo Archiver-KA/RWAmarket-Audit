@@ -1,0 +1,29 @@
+Compiling 76 files with Solc 0.8.26
+Solc 0.8.26 finished in 979.56ms
+forge : Error: Compiler run failed:
+At line:5 char:1
++ forge build --offline *> (Join-Path $rwaSetupBuildLog 'full-build.log ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: Compiler run failed::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Error (7858): Expected pragma, import directive or contract/interface/library/struct/enum/constant/function/error 
+definition.
+  --> src/core/InsuranceFund.sol:65:1:
+   |
+65 | }
+   | ^
+
+Error (7858): Expected pragma, import directive or contract/interface/library/struct/enum/constant/function/error 
+definition.
+ --> src/core/PriceOracle.sol:9:5:
+  |
+9 |     constructor(address _owner) Ownable(_owner) {}
+  |     ^^^^^^^^^^^
+
+Error (7858): Expected pragma, import directive or contract/interface/library/struct/enum/constant/function/error 
+definition.
+  --> src/core/RFQAggregator.sol:83:1:
+   |
+83 | }
+   | ^

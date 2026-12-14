@@ -1,0 +1,58 @@
+⇾ Reading the configuration file at: medusa.json
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+C:\Users\proje\AppData\Local\Temp\rwamarket-medusa-63ed3d46b2e64b9cbd3a19a01ff8f2f3\.venv\Scripts\crytic-compile.exe . --export-format solc
+⇾ Finished compiling targets in 31s
+⇾ artifacts: Medusa is running against a new set of build artifacts
+⇾ Running with a timeout of 30 seconds
+⇾ Setting up test chain
+⇾ Finished setting up test chain
+⇾ Creating corpus...
+⇾ Fuzzing with 4 workers
+⇾ [NOT STARTED] Property Test: TradingProperties.property_collateralMatchesOpenEscrow()
+⇾ [NOT STARTED] Property Test: TradingProperties.property_openInterestMatchesActivePositions()
+⇾ [NOT STARTED] Property Test: PointsProperties.property_pointsConserved()
+⇾ [NOT STARTED] Property Test: PointsProperties.property_rewardTokensConserved()
+⇾ [NOT STARTED] Property Test: OrderProperties.property_traderIndexMatchesPlacedOrders()
+⇾ [NOT STARTED] Assertion Test: MarginProperties.checkHealthClassification(uint112,uint112)
+⇾ [NOT STARTED] Assertion Test: TradingProperties.withdrawCollateral(uint64)
+⇾ [NOT STARTED] Assertion Test: TradingProperties.addMargin(uint256,uint64)
+⇾ [NOT STARTED] Assertion Test: TradingProperties.closePosition(uint256)
+⇾ [NOT STARTED] Assertion Test: TradingProperties.depositCollateral(uint64)
+⇾ [NOT STARTED] Assertion Test: TradingProperties.openPosition(uint64,uint8,bool)
+⇾ [NOT STARTED] Assertion Test: PointsProperties.creditPoints(uint16)
+⇾ [NOT STARTED] Assertion Test: PointsProperties.redeemPoints(uint256)
+⇾ [NOT STARTED] Assertion Test: PointsProperties.setRate(uint16)
+⇾ [NOT STARTED] Assertion Test: OrderProperties.placeOrder(uint8,bool,uint64,uint64,uint32)
+⇾ [NOT STARTED] Assertion Test: OrderProperties.settleOrder(uint256,bool)
+⇾ fuzz: elapsed:       0s, calls:          0 (     0/sec), seq/s:      0, branches:    558, corpus:     0, failures: 0/0, gas/s:            0
+⇾ fuzz: elapsed:       3s, calls:       6115 (  2038/sec), seq/s:     63, branches:   1388, corpus:    25, failures: 0/190, gas/s:    205908322
+⇾ fuzz: elapsed:       6s, calls:      12328 (  2070/sec), seq/s:     64, branches:   1388, corpus:    25, failures: 0/384, gas/s:    210313861
+⇾ fuzz: elapsed:       9s, calls:      18887 (  2185/sec), seq/s:     67, branches:   1388, corpus:    25, failures: 0/588, gas/s:    223507977
+⇾ fuzz: elapsed:      12s, calls:      24889 (  2000/sec), seq/s:     62, branches:   1388, corpus:    25, failures: 0/777, gas/s:    207512958
+⇾ fuzz: elapsed:      15s, calls:      30499 (  1869/sec), seq/s:     57, branches:   1388, corpus:    25, failures: 0/951, gas/s:    191620640
+⇾ fuzz: elapsed:      18s, calls:      36477 (  1991/sec), seq/s:     62, branches:   1388, corpus:    25, failures: 0/1139, gas/s:    204216154
+⇾ fuzz: elapsed:      21s, calls:      42525 (  2015/sec), seq/s:     62, branches:   1388, corpus:    25, failures: 0/1327, gas/s:    208554449
+⇾ fuzz: elapsed:      24s, calls:      48456 (  1976/sec), seq/s:     61, branches:   1388, corpus:    25, failures: 0/1512, gas/s:    201236880
+⇾ fuzz: elapsed:      27s, calls:      54475 (  2006/sec), seq/s:     62, branches:   1388, corpus:    25, failures: 0/1701, gas/s:    208144789
+⇾ Transaction test limit reached, halting now...
+⇾ Fuzzer stopped, test results follow below ...
+⇾ [PASSED] Assertion Test: MarginProperties.checkHealthClassification(uint112,uint112)
+⇾ [PASSED] Assertion Test: OrderProperties.placeOrder(uint8,bool,uint64,uint64,uint32)
+⇾ [PASSED] Assertion Test: OrderProperties.settleOrder(uint256,bool)
+⇾ [PASSED] Assertion Test: PointsProperties.creditPoints(uint16)
+⇾ [PASSED] Assertion Test: PointsProperties.redeemPoints(uint256)
+⇾ [PASSED] Assertion Test: PointsProperties.setRate(uint16)
+⇾ [PASSED] Assertion Test: TradingProperties.addMargin(uint256,uint64)
+⇾ [PASSED] Assertion Test: TradingProperties.closePosition(uint256)
+⇾ [PASSED] Assertion Test: TradingProperties.depositCollateral(uint64)
+⇾ [PASSED] Assertion Test: TradingProperties.openPosition(uint64,uint8,bool)
+⇾ [PASSED] Assertion Test: TradingProperties.withdrawCollateral(uint64)
+⇾ [PASSED] Property Test: OrderProperties.property_traderIndexMatchesPlacedOrders()
+⇾ [PASSED] Property Test: PointsProperties.property_pointsConserved()
+⇾ [PASSED] Property Test: PointsProperties.property_rewardTokensConserved()
+⇾ [PASSED] Property Test: TradingProperties.property_collateralMatchesOpenEscrow()
+⇾ [PASSED] Property Test: TradingProperties.property_openInterestMatchesActivePositions()
+⇾ Test summary: 16 test(s) passed, 0 test(s) failed
+⇾ html report(s) saved to: round2-corpus\coverage\coverage_report.html
+⇾ lcov report(s) saved to: round2-corpus\coverage\lcov.info

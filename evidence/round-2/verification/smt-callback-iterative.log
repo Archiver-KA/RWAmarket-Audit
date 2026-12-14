@@ -1,0 +1,31 @@
+Z3 4.16.0.
+Round 1: 2 requested, 2 new.
+0x7171a8751cc3b6554faec5fd7af534d55cbc480ff894127b06d36ddf2036b0e2 unsat
+0xfa8539272d44664ffc816f46d71cc041b224aa43959951aa91d2a5766fb67210 unsat
+Round 2: 2 requested, 2 new.
+0x6e7f26869919c5f9708c797d2252a7375ab5db2c5169faa879f5e4982bc717a5 unsat
+0xb39aad61852284f1f3de61a0042acadb4f0cbb69e5a8ee1578960ea2be8a8384 unsat
+Round 3: 2 requested, 2 new.
+0x3ba6b3daf1b4b0c60ad5ccfd9925a3c1d4a351f647a3e19f4e311bb25cba8018 unsat
+0x43ca1d6fdbf89accf7164006680abb448970833eef9dabe79badf78c60991261 unsat
+Round 4: 2 requested, 2 new.
+0x8f06bdfba0312a32af2d2ca06416bf81f7a22c40ae74b85b7ef11a3ae03f7ee7 unsat
+0xf1e2e255044d901119c3b4c527bbdf557802e9d4941ff02d4869f13ac7b401ce unsat
+Round 5: 2 requested, 2 new.
+0x3ea82a647ada843200f1e6761d51db4b7e677d4cee1da7aec7d5ef170099c96e unsat
+0xc618b2008d7082d38bf75ef92622d3fe2790e6a472636d1938dd04d3ec19fc19 unsat
+Round 6: 0 requested, 0 new.
+Info: BMC: Assertion violation check is safe!
+  --> src/ArithmeticProperties.sol:14:9:
+   |
+14 |         assert(PositionMath.calculatePnL(position, price) == 0);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Info: BMC: Assertion violation check is safe!
+  --> src/ArithmeticProperties.sol:23:9:
+   |
+23 |         assert(PositionMath.calculatePnL(position, exitPrice) >= 0);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+

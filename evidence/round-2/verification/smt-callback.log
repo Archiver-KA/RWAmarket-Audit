@@ -1,0 +1,9 @@
+Z3 4.16.0. Compiler returned 2 SMT queries.
+0x4d411869bdfef64b39b58800e91d0db11d0bb1c5f12a38ed6e8cebd0f2af3d69 unsat
+0xfa8539272d44664ffc816f46d71cc041b224aa43959951aa91d2a5766fb67210 unsat
+Warning: BMC: 2 verification condition(s) could not be proved. Enable the model checker option "show unproved" to see all of them. Consider choosing a specific contract to be verified in order to reduce the solving problems. Consider increasing the timeout per query.
+
+
+Warning: BMC analysis was not possible. No SMT solver (Z3 or CVC4) was available. None of the installed solvers was enabled.
+
+

@@ -1,0 +1,45 @@
+{
+  "language": "Solidity",
+  "sources": {
+    "src/ArithmeticProperties.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\nimport {PositionMath} from \"./libraries/PositionMath.sol\";\nimport {IVariationalPro} from \"./interfaces/core/IVariationalPro.sol\";\n\ncontract ArithmeticProperties {\n    function checkFlatFill(uint64 price, uint64 size, bool isLong) external pure {\n        require(price > 0);\n        IVariationalPro.Position memory position;\n        position.entryPrice = price;\n        position.size = size;\n        position.isLong = isLong;\n        assert(PositionMath.calculatePnL(position, price) == 0);\n    }\n\n    function checkDirection(uint32 entry, uint32 exitPrice, uint32 size) external pure {\n        require(entry > 0 && exitPrice >= entry);\n        IVariationalPro.Position memory position;\n        position.entryPrice = entry;\n        position.size = size;\n        position.isLong = true;\n        assert(PositionMath.calculatePnL(position, exitPrice) >= 0);\n    }\n}"
+    },
+    "src/libraries/PositionMath.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\nimport \"../interfaces/core/IVariationalPro.sol\";\n\nlibrary PositionMath {\n    uint256 constant BPS = 10_000;\n\n    function liquidationPrice(IVariationalPro.Position memory pos) internal pure returns (uint256) {\n        uint256 mmRatio = 50;\n        if (pos.isLong) {\n            uint256 drop = (pos.entryPrice * (BPS / pos.leverage - mmRatio)) / BPS;\n            return pos.entryPrice > drop ? pos.entryPrice - drop : 0;\n        } else {\n            uint256 rise = (pos.entryPrice * (BPS / pos.leverage - mmRatio)) / BPS;\n            return pos.entryPrice + rise;\n        }\n    }\n\n    function calculatePnL(IVariationalPro.Position memory pos, uint256 exitPrice) internal pure returns (int256) {\n        if (pos.isLong) {\n            int256 delta = int256(exitPrice) - int256(pos.entryPrice);\n            return (delta * int256(pos.size)) / int256(pos.entryPrice);\n        } else {\n            int256 delta = int256(pos.entryPrice) - int256(exitPrice);\n            return (delta * int256(pos.size)) / int256(pos.entryPrice);\n        }\n    }\n\n    function isUndercollateralized(IVariationalPro.Position memory pos, uint256 markPrice) internal pure returns (bool) {\n        uint256 liqPx = liquidationPrice(pos);\n        return pos.isLong ? markPrice <= liqPx : markPrice >= liqPx;\n    }\n}\n"
+    },
+    "src/interfaces/core/IVariationalPro.sol": {
+      "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\ninterface IVariationalPro {\n    // \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    // Structs\n    // \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    struct Position {\n        uint256  id;\n        address  trader;\n        bytes32  marketId;\n        bool     isLong;\n        uint256  size;          // Notional size in USDC (6 decimals)\n        uint256  margin;        // Collateral locked (6 decimals)\n        uint256  leverage;      // e.g. 10 = 10x\n        uint256  entryPrice;    // Price at open (18 decimals)\n        uint256  entryFundingIdx;\n        uint256  openTimestamp;\n        bool     isOpen;\n    }\n\n    struct Market {\n        bytes32 id;\n        string  symbol;\n        uint256 maxLeverage;\n        bool    isActive;\n    }\n\n    struct FundingRate {\n        int256  rate;       // Hourly rate in bps (can be negative)\n        uint256 timestamp;\n    }\n\n    struct RFQQuote {\n        address source;\n        uint256 price;\n        uint256 depth;\n        uint256 latencyMs;\n        bool    available;\n    }\n\n    // \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    // Function signatures\n    // \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    function depositCollateral(uint256 amount) external;\n    function withdrawCollateral(uint256 amount) external;\n\n    function openPosition(\n        bytes32 marketId,\n        bool    isLong,\n        uint256 size,\n        uint256 leverage,\n        uint256 maxPrice\n    ) external returns (uint256 positionId);\n\n    function closePosition(uint256 positionId, uint256 minPrice)\n        external returns (int256 pnl);\n\n    function addMargin(uint256 positionId, uint256 amount) external;\n    function liquidate(uint256 positionId) external;\n\n    function getPosition(uint256 positionId) external view returns (Position memory);\n    function getUserPositions(address user) external view returns (uint256[] memory);\n    function getUnrealizedPnL(uint256 positionId) external view returns (int256);\n    function getLiquidationPrice(uint256 positionId) external view returns (uint256);\n    function availableCollateral(address user) external view returns (uint256);\n}\n"
+    }
+  },
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "viaIR": true,
+    "evmVersion": "cancun",
+    "modelChecker": {
+      "contracts": {
+        "src/ArithmeticProperties.sol": [
+          "ArithmeticProperties"
+        ]
+      },
+      "engine": "bmc",
+      "solvers": [
+        "smtlib2"
+      ],
+      "targets": [
+        "assert"
+      ],
+      "timeout": 10000,
+      "showProvedSafe": true
+    },
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi"
+        ]
+      }
+    }
+  }
+}

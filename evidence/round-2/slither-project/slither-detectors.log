@@ -1,0 +1,371 @@
+slither : 
+At line:2 char:230
++ ...  $env:Path; slither . --compile-force-framework foundry --json slithe ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Detector: divide-before-multiply
+VARStaking.emergencyUnstake(uint256) (src/staking/VARStaking.sol#102-119) performs a multiplication on the result of a 
+division:
+	- penalty = (s.amount * EARLY_WITHDRAW_PENALTY_BPS * remainingRatio) / (BPS * PRECISION) 
+(src/staking/VARStaking.sol#114-115)
+	- remainingRatio = ((totalLock - elapsed) * PRECISION) / totalLock (src/staking/VARStaking.sol#113-114)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#divide-before-multiply
+
+Detector: incorrect-equality
+VariationalPro._settleFunding(bytes32) (src/core/VariationalPro.sol#181-186) uses a dangerous strict equality:
+	- elapsed == 0 (src/core/VariationalPro.sol#181)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: unused-return
+VariationalGovernor.queue(uint256) (src/governance/VariationalGovernor.sol#101-107) ignores return value by 
+timelock.queueTransaction(p.target,0,p.callData,eta) (src/governance/VariationalGovernor.sol#104-105)
+VariationalGovernor.execute(uint256) (src/governance/VariationalGovernor.sol#107-115) ignores return value by 
+timelock.executeTransaction{value: msg.value}(p.target,0,p.callData,p.eta) 
+(src/governance/VariationalGovernor.sol#112-114)
+ChainlinkAdapter.getPrice(bytes32) (src/oracles/ChainlinkAdapter.sol#32-45) ignores return value by 
+(None,answer,None,lastUpdated,None) = agg.latestRoundData() (src/oracles/ChainlinkAdapter.sol#39-40)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: shadowing-local
+VariationalPro.constructor(address,address,address)._owner (src/core/VariationalPro.sol#58-59) shadows:
+	- Ownable._owner (lib/openzeppelin-contracts/package/access/Ownable.sol#21) (state variable)
+ReferralRegistry.constructor(address,address)._owner (src/referrals/ReferralRegistry.sol#35-36) shadows:
+	- Ownable._owner (lib/openzeppelin-contracts/package/access/Ownable.sol#21) (state variable)
+PointsDistributor.constructor(address,address)._owner (src/rewards/PointsDistributor.sol#38-39) shadows:
+	- Ownable._owner (lib/openzeppelin-contracts/package/access/Ownable.sol#21) (state variable)
+VARStaking.constructor(address,address)._owner (src/staking/VARStaking.sol#41-43) shadows:
+	- Ownable._owner (lib/openzeppelin-contracts/package/access/Ownable.sol#21) (state variable)
+VARToken.constructor(address)._owner (src/token/VARToken.sol#29-31) shadows:
+	- Ownable._owner (lib/openzeppelin-contracts/package/access/Ownable.sol#21) (state variable)
+VestingVault.constructor(address,address)._owner (src/vesting/VestingVault.sol#38-40) shadows:
+	- Ownable._owner (lib/openzeppelin-contracts/package/access/Ownable.sol#21) (state variable)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#local-variable-shadowing
+
+Detector: events-access
+ReferralRegistry.setVariationalPro(address) (src/referrals/ReferralRegistry.sol#48-50) should emit an event for: 
+	- variationalPro = _variationalPro (src/referrals/ReferralRegistry.sol#50) 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-events-access-control
+
+Detector: events-maths
+LiquidationEngine.setPenalty(uint256) (src/core/LiquidationEngine.sol#32-37) should emit an event for: 
+	- liquidationPenaltyBps_ = bps (src/core/LiquidationEngine.sol#36-37) 
+ChainlinkAdapter.setMaxStaleness(uint256) (src/oracles/ChainlinkAdapter.sol#28-32) should emit an event for: 
+	- maxStaleness = seconds_ (src/oracles/ChainlinkAdapter.sol#31-32) 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-events-arithmetic
+
+Detector: missing-zero-check
+VariationalTimelock.constructor(address,uint256)._admin (src/governance/VariationalTimelock.sol#32-33) lacks a 
+zero-check on :
+		- admin = _admin (src/governance/VariationalTimelock.sol#36)
+VariationalTimelock.setPendingAdmin(address)._pendingAdmin (src/governance/VariationalTimelock.sol#44-47) lacks a 
+zero-check on :
+		- pendingAdmin = _pendingAdmin (src/governance/VariationalTimelock.sol#47)
+VariationalTimelock.executeTransaction(address,uint256,bytes,uint256).target 
+(src/governance/VariationalTimelock.sol#73) lacks a zero-check on :
+		- (success,returnData) = target.call{value: value}(data) (src/governance/VariationalTimelock.sol#82-85)
+ReferralRegistry.setVariationalPro(address)._variationalPro (src/referrals/ReferralRegistry.sol#48-50) lacks a 
+zero-check on :
+		- variationalPro = _variationalPro (src/referrals/ReferralRegistry.sol#50)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: calls-loop
+Multicall.aggregate(Multicall.Call[]) (src/utils/Multicall.sol#24-31) has external calls inside a loop: (success,ret) 
+= calls[i].target.staticcall(calls[i].callData) (src/utils/Multicall.sol#28-29)
+Multicall.tryAggregate(bool,Multicall.Call[]) (src/utils/Multicall.sol#35-43) has external calls inside a loop: 
+(success,ret) = calls[i].target.staticcall(calls[i].callData) (src/utils/Multicall.sol#38-39)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+
+Detector: reentrancy-events
+Reentrancy in VariationalGovernor.execute(uint256) (src/governance/VariationalGovernor.sol#107-115):
+	External calls:
+	- timelock.executeTransaction{value: msg.value}(p.target,0,p.callData,p.eta) 
+(src/governance/VariationalGovernor.sol#112-114)
+	Event emitted after the call(s):
+	- ProposalExecuted(proposalId) (src/governance/VariationalGovernor.sol#114-115)
+Reentrancy in VariationalTimelock.executeTransaction(address,uint256,bytes,uint256) 
+(src/governance/VariationalTimelock.sol#73-89):
+	External calls:
+	- (success,returnData) = target.call{value: value}(data) (src/governance/VariationalTimelock.sol#82-85)
+	Event emitted after the call(s):
+	- ExecuteTransaction(txHash,target,value,data,eta) (src/governance/VariationalTimelock.sol#86-87)
+Reentrancy in VariationalGovernor.queue(uint256) (src/governance/VariationalGovernor.sol#101-107):
+	External calls:
+	- timelock.queueTransaction(p.target,0,p.callData,eta) (src/governance/VariationalGovernor.sol#104-105)
+	Event emitted after the call(s):
+	- ProposalQueued(proposalId,eta) (src/governance/VariationalGovernor.sol#105-107)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+VariationalPro.closePosition(uint256,uint256) (src/core/VariationalPro.sol#116-143) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(pos.isOpen && pos.trader == msg.sender,unauthorized) (src/core/VariationalPro.sol#121-124)
+VariationalPro.addMargin(uint256,uint256) (src/core/VariationalPro.sol#143-152) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(pos.isOpen && pos.trader == msg.sender,unauthorized) (src/core/VariationalPro.sol#147-148)
+VariationalPro.liquidate(uint256) (src/core/VariationalPro.sol#152-173) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(pos.isOpen,not open) (src/core/VariationalPro.sol#155-158)
+	- require(bool,string)(PositionMath.isUndercollateralized(pos,markPrice),healthy) 
+(src/core/VariationalPro.sol#159-160)
+VariationalPro._settleFunding(bytes32) (src/core/VariationalPro.sol#181-186) uses timestamp for comparisons
+	Dangerous comparisons:
+	- elapsed == 0 (src/core/VariationalPro.sol#181)
+	- fr.rate < 0 (src/core/VariationalPro.sol#182-183)
+VariationalGovernor.cancel(uint256) (src/governance/VariationalGovernor.sol#115-122) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(msg.sender == p.proposer,Governor: not proposer) 
+(src/governance/VariationalGovernor.sol#119-120)
+	- require(bool,string)(! p.executed,Governor: already executed) (src/governance/VariationalGovernor.sol#120-121)
+VariationalGovernor.state(uint256) (src/governance/VariationalGovernor.sol#127-141) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(p.id != 0,Governor: unknown proposal) (src/governance/VariationalGovernor.sol#128)
+	- block.timestamp < p.startTime (src/governance/VariationalGovernor.sol#130-132)
+	- block.timestamp <= p.endTime (src/governance/VariationalGovernor.sol#133)
+VariationalTimelock.queueTransaction(address,uint256,bytes,uint256) (src/governance/VariationalTimelock.sol#55-65) 
+uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(eta >= block.timestamp + delay,Timelock: eta too soon) 
+(src/governance/VariationalTimelock.sol#60-62)
+VariationalTimelock.executeTransaction(address,uint256,bytes,uint256) (src/governance/VariationalTimelock.sol#73-89) 
+uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp >= eta,Timelock: still locked) (src/governance/VariationalTimelock.sol#79-80)
+	- require(bool,string)(block.timestamp <= eta + GRACE_PERIOD,Timelock: stale transaction) 
+(src/governance/VariationalTimelock.sol#80-82)
+ChainlinkAdapter.getPrice(bytes32) (src/oracles/ChainlinkAdapter.sol#32-45) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp - lastUpdated <= maxStaleness,stale price) 
+(src/oracles/ChainlinkAdapter.sol#41-42)
+LimitOrderBook.cancelOrder(uint256) (src/orders/LimitOrderBook.sol#59-67) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(o.trader == msg.sender,not owner) (src/orders/LimitOrderBook.sol#63-64)
+	- require(bool,string)(o.status == OrderStatus.OPEN,not open) (src/orders/LimitOrderBook.sol#64-65)
+LimitOrderBook.fillOrder(uint256,uint256) (src/orders/LimitOrderBook.sol#67-78) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(o.status == OrderStatus.OPEN,not open) (src/orders/LimitOrderBook.sol#71-72)
+	- o.expiresAt != 0 && block.timestamp > o.expiresAt (src/orders/LimitOrderBook.sol#72-73)
+VARStaking.unstake(uint256) (src/staking/VARStaking.sol#87-100) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp >= s.unlockTime,still locked) (src/staking/VARStaking.sol#93-94)
+VARStaking.emergencyUnstake(uint256) (src/staking/VARStaking.sol#102-119) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp < s.unlockTime,use unstake()) (src/staking/VARStaking.sol#106-107)
+VARStaking.claimRewards() (src/staking/VARStaking.sol#120-128) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(claimed > 0,no rewards) (src/staking/VARStaking.sol#125)
+VARStaking.lastTimeRewardApplicable() (src/staking/VARStaking.sol#133-134) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < periodFinish (src/staking/VARStaking.sol#133-134)
+VARStaking.fundRewards(uint256,uint256) (src/staking/VARStaking.sol#171-185) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= periodFinish (src/staking/VARStaking.sol#173)
+VLPVault.withdraw(uint256) (src/vaults/VLPVault.sol#51-63) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(block.timestamp >= lastDepositAt[msg.sender] + withdrawalCooldown,cooldown active) 
+(src/vaults/VLPVault.sol#55-56)
+VestingVault.release(uint256) (src/vesting/VestingVault.sol#72-83) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(msg.sender == s.beneficiary,not beneficiary) (src/vesting/VestingVault.sol#75-76)
+	- require(bool,string)(releasable > 0,nothing to release) (src/vesting/VestingVault.sol#77-79)
+VestingVault.revoke(uint256) (src/vesting/VestingVault.sol#83-99) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(s.revocable,not revocable) (src/vesting/VestingVault.sol#88-89)
+	- require(bool,string)(! s.revoked,already revoked) (src/vesting/VestingVault.sol#89-90)
+	- unvested > 0 (src/vesting/VestingVault.sol#97)
+VestingVault.vestedAmount(uint256) (src/vesting/VestingVault.sol#104-110) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < s.startTime + s.cliffDuration (src/vesting/VestingVault.sol#106)
+	- block.timestamp >= s.startTime + s.vestingDuration (src/vesting/VestingVault.sol#107-108)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: assembly
+SafeERC20._callOptionalReturn(IERC20,bytes) 
+(lib/openzeppelin-contracts/package/token/ERC20/utils/SafeERC20.sol#173-191) uses assembly
+	- INLINE ASM (lib/openzeppelin-contracts/package/token/ERC20/utils/SafeERC20.sol#176-186)
+SafeERC20._callOptionalReturnBool(IERC20,bytes) 
+(lib/openzeppelin-contracts/package/token/ERC20/utils/SafeERC20.sol#201-211) uses assembly
+	- INLINE ASM (lib/openzeppelin-contracts/package/token/ERC20/utils/SafeERC20.sol#205-209)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#assembly-usage
+
+Detector: pragma
+5 different versions of Solidity are used:
+	- Version constraint ^0.8.20 is used by:
+		-^0.8.20 (lib/openzeppelin-contracts/package/access/Ownable.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/package/token/ERC20/ERC20.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/package/token/ERC20/extensions/ERC20Burnable.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/package/token/ERC20/utils/SafeERC20.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/package/utils/Context.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/package/utils/Pausable.sol#4)
+		-^0.8.20 (lib/openzeppelin-contracts/package/utils/ReentrancyGuard.sol#4)
+	- Version constraint >=0.6.2 is used by:
+		->=0.6.2 (lib/openzeppelin-contracts/package/interfaces/IERC1363.sol#4)
+		->=0.6.2 (lib/openzeppelin-contracts/package/token/ERC20/extensions/IERC20Metadata.sol#4)
+	- Version constraint >=0.4.16 is used by:
+		->=0.4.16 (lib/openzeppelin-contracts/package/interfaces/IERC165.sol#4)
+		->=0.4.16 (lib/openzeppelin-contracts/package/interfaces/IERC20.sol#4)
+		->=0.4.16 (lib/openzeppelin-contracts/package/token/ERC20/IERC20.sol#4)
+		->=0.4.16 (lib/openzeppelin-contracts/package/utils/introspection/IERC165.sol#4)
+	- Version constraint >=0.8.4 is used by:
+		->=0.8.4 (lib/openzeppelin-contracts/package/interfaces/draft-IERC6093.sol#3)
+	- Version constraint ^0.8.24 is used by:
+		-^0.8.24 (src/core/LiquidationEngine.sol#1-2)
+		-^0.8.24 (src/core/VariationalPro.sol#1-2)
+		-^0.8.24 (src/governance/VariationalGovernor.sol#1-2)
+		-^0.8.24 (src/governance/VariationalTimelock.sol#1-2)
+		-^0.8.24 (src/interfaces/core/IInsuranceFund.sol#1-2)
+		-^0.8.24 (src/interfaces/core/IPriceOracle.sol#1-2)
+		-^0.8.24 (src/interfaces/core/IRFQAggregator.sol#1-2)
+		-^0.8.24 (src/interfaces/core/IVariationalPro.sol#1-2)
+		-^0.8.24 (src/interfaces/governance/IVariationalGovernor.sol#1-2)
+		-^0.8.24 (src/interfaces/margin/ILiquidationEngine.sol#1-2)
+		-^0.8.24 (src/interfaces/margin/IMarginEngine.sol#1-2)
+		-^0.8.24 (src/interfaces/orders/ILimitOrderBook.sol#1-2)
+		-^0.8.24 (src/interfaces/referrals/IReferralRegistry.sol#1-2)
+		-^0.8.24 (src/interfaces/rewards/IPointsDistributor.sol#1-2)
+		-^0.8.24 (src/interfaces/token/IVARStaking.sol#1-2)
+		-^0.8.24 (src/interfaces/token/IVARToken.sol#1-2)
+		-^0.8.24 (src/interfaces/vaults/IVLPVault.sol#1-2)
+		-^0.8.24 (src/libraries/PositionMath.sol#1-2)
+		-^0.8.24 (src/margin/MarginEngine.sol#1-2)
+		-^0.8.24 (src/oracles/ChainlinkAdapter.sol#1-2)
+		-^0.8.24 (src/orders/LimitOrderBook.sol#1-2)
+		-^0.8.24 (src/referrals/ReferralRegistry.sol#1-2)
+		-^0.8.24 (src/rewards/PointsDistributor.sol#1-2)
+		-^0.8.24 (src/staking/VARStaking.sol#1-2)
+		-^0.8.24 (src/token/VARToken.sol#1-2)
+		-^0.8.24 (src/utils/Multicall.sol#1-2)
+		-^0.8.24 (src/vaults/VLPVault.sol#1-2)
+		-^0.8.24 (src/vesting/VestingVault.sol#1-2)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#different-pragma-directives-are-used
+
+Detector: costly-loop
+PointsDistributor.creditPoints(address,uint256,bytes32) (src/rewards/PointsDistributor.sol#64-70) has costly 
+operations inside a loop:
+	- totalPointsIssued += amount (src/rewards/PointsDistributor.sol#68-69)
+	Calls stack containing the loop:
+		PointsDistributor.creditPointsBatch(address[],uint256[],bytes32)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#costly-operations-inside-a-loop
+
+Detector: solc-version
+Version constraint ^0.8.20 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- VerbatimInvalidDeduplication
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess.
+It is used by:
+	- ^0.8.20 (lib/openzeppelin-contracts/package/access/Ownable.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/package/token/ERC20/ERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/package/token/ERC20/extensions/ERC20Burnable.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/package/token/ERC20/utils/SafeERC20.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/package/utils/Context.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/package/utils/Pausable.sol#4)
+	- ^0.8.20 (lib/openzeppelin-contracts/package/utils/ReentrancyGuard.sol#4)
+Version constraint >=0.6.2 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- MissingEscapingInFormatting
+	- ArraySliceDynamicallyEncodedBaseType
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow.
+It is used by:
+	- >=0.6.2 (lib/openzeppelin-contracts/package/interfaces/IERC1363.sol#4)
+	- >=0.6.2 (lib/openzeppelin-contracts/package/token/ERC20/extensions/IERC20Metadata.sol#4)
+Version constraint >=0.4.16 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- DirtyBytesArrayToStorage
+	- ABIDecodeTwoDimensionalArrayMemory
+	- KeccakCaching
+	- EmptyByteArrayCopy
+	- DynamicArrayCleanup
+	- ImplicitConstructorCallvalueCheck
+	- TupleAssignmentMultiStackSlotComponents
+	- MemoryArrayCreationOverflow
+	- privateCanBeOverridden
+	- SignedArrayStorageCopy
+	- ABIEncoderV2StorageArrayWithMultiSlotElement
+	- DynamicConstructorArgumentsClippedABIV2
+	- UninitializedFunctionPointerInConstructor_0.4.x
+	- IncorrectEventSignatureInLibraries_0.4.x
+	- ExpExponentCleanup
+	- NestedArrayFunctionCallDecoder
+	- ZeroFunctionSelector.
+It is used by:
+	- >=0.4.16 (lib/openzeppelin-contracts/package/interfaces/IERC165.sol#4)
+	- >=0.4.16 (lib/openzeppelin-contracts/package/interfaces/IERC20.sol#4)
+	- >=0.4.16 (lib/openzeppelin-contracts/package/token/ERC20/IERC20.sol#4)
+	- >=0.4.16 (lib/openzeppelin-contracts/package/utils/introspection/IERC165.sol#4)
+Version constraint >=0.8.4 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)
+	- FullInlinerNonExpressionSplitArgumentEvaluationOrder
+	- MissingSideEffectsOnSelectorAccess
+	- AbiReencodingHeadOverflowWithStaticArrayCleanup
+	- DirtyBytesArrayToStorage
+	- DataLocationChangeInInternalOverride
+	- NestedCalldataArrayAbiReencodingSizeValidation
+	- SignedImmutables.
+It is used by:
+	- >=0.8.4 (lib/openzeppelin-contracts/package/interfaces/draft-IERC6093.sol#3)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#incorrect-versions-of-solidity
+
+Detector: low-level-calls
+Low level call in VariationalTimelock.executeTransaction(address,uint256,bytes,uint256) 
+(src/governance/VariationalTimelock.sol#73-89):
+	- (success,returnData) = target.call{value: value}(data) (src/governance/VariationalTimelock.sol#82-85)
+Low level call in Multicall.aggregate(Multicall.Call[]) (src/utils/Multicall.sol#24-31):
+	- (success,ret) = calls[i].target.staticcall(calls[i].callData) (src/utils/Multicall.sol#28-29)
+Low level call in Multicall.tryAggregate(bool,Multicall.Call[]) (src/utils/Multicall.sol#35-43):
+	- (success,ret) = calls[i].target.staticcall(calls[i].callData) (src/utils/Multicall.sol#38-39)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: missing-inheritance
+VARToken (src/token/VARToken.sol#15-52) should inherit from IVARToken (src/interfaces/token/IVARToken.sol#2-9)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-inheritance
+
+Detector: naming-convention
+Parameter VariationalTimelock.setDelay(uint256)._delay (src/governance/VariationalTimelock.sol#38-39) is not in 
+mixedCase
+Parameter VariationalTimelock.setPendingAdmin(address)._pendingAdmin (src/governance/VariationalTimelock.sol#44-47) is 
+not in mixedCase
+Parameter MarginEngine.setVariationalPro(address)._variationalPro (src/margin/MarginEngine.sol#32-33) is not in 
+mixedCase
+Parameter ReferralRegistry.setVariationalPro(address)._variationalPro (src/referrals/ReferralRegistry.sol#48-50) is 
+not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+
+Detector: unindexed-event-address
+Event Pausable.Paused(address) (lib/openzeppelin-contracts/package/utils/Pausable.sol#23) has address parameters but 
+no indexed parameters
+Event Pausable.Unpaused(address) (lib/openzeppelin-contracts/package/utils/Pausable.sol#28) has address parameters but 
+no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+
+Detector: cache-array-length
+Loop condition i < tiers.length (src/referrals/ReferralRegistry.sol#117-118) should use cached array length instead of 
+referencing `length` member of the storage array.
+ Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cache-array-length
+
+Detector: constable-states
+LiquidationEngine.liquidatorRewardBps (src/core/LiquidationEngine.sol#22-23) should be constant 
+VariationalGovernor.proposalThreshold (src/governance/VariationalGovernor.sol#27-28) should be constant 
+VariationalGovernor.quorumVotes (src/governance/VariationalGovernor.sol#28-29) should be constant 
+VariationalGovernor.votingDelay (src/governance/VariationalGovernor.sol#24-26) should be constant 
+VariationalGovernor.votingPeriod (src/governance/VariationalGovernor.sol#26-27) should be constant 
+Reference: 
+https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+
+Detector: immutable-states
+LiquidationEngine.insuranceFund (src/core/LiquidationEngine.sol#19-20) should be immutable 
+LiquidationEngine.marginEngine (src/core/LiquidationEngine.sol#18-19) should be immutable 
+LiquidationEngine.variationalPro (src/core/LiquidationEngine.sol#17-18) should be immutable 
+Reference: 
+https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+. analyzed (43 contracts with 102 detectors), 70 result(s) found
+'forge clean' running (wd: C:\Users\proje\AppData\Local\Temp\rwamarket-round2-01393464d60141439acb9e6c590b50b2\slither-project)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: C:\Users\proje\AppData\Local\Temp\rwamarket-round2-01393464d60141439acb9e6c590b50b2\slither-project)

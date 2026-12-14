@@ -1,0 +1,666 @@
+strict digraph {
+rankdir="LR"
+node [shape=box]
+subgraph cluster_5249_MarginEngine {
+label = "MarginEngine"
+"5249_isLiquidatable(address)" [label="isLiquidatable(address)"]
+"5249_updateEquity(address,uint256,uint256)" [label="updateEquity(address,uint256,uint256)"]
+"5249_isAtRisk(address)" [label="isAtRisk(address)"]
+"5249_toggleCrossMargin(bool)" [label="toggleCrossMargin(bool)"]
+"5249_healthFactor(address)" [label="healthFactor(address)"]
+"5249_constructor(address)" [label="constructor(address)"]
+"5249_setVariationalPro(address)" [label="setVariationalPro(address)"]
+"5249_isAtRisk(address)" -> "5249_healthFactor(address)"
+"5249_isLiquidatable(address)" -> "5249_healthFactor(address)"
+"5249_setVariationalPro(address)" -> "5249_onlyOwner()"
+"5249_updateEquity(address,uint256,uint256)" -> "5249_onlyOwner()"
+"5249_constructor(address)" -> "5249_constructor(address)"
+}subgraph cluster_3462_VariationalGovernor {
+label = "VariationalGovernor"
+"3462_constructor(address,address)" [label="constructor(address,address)"]
+"3462_getReceipt(uint256,address)" [label="getReceipt(uint256,address)"]
+"3462_castVote(uint256,uint8)" [label="castVote(uint256,uint8)"]
+"3462_state(uint256)" [label="state(uint256)"]
+"3462_execute(uint256)" [label="execute(uint256)"]
+"3462_cancel(uint256)" [label="cancel(uint256)"]
+"3462_castVoteWithReason(uint256,uint8,string)" [label="castVoteWithReason(uint256,uint8,string)"]
+"3462_getProposal(uint256)" [label="getProposal(uint256)"]
+"3462_queue(uint256)" [label="queue(uint256)"]
+"3462__castVote(address,uint256,uint8,string)" [label="_castVote(address,uint256,uint8,string)"]
+"3462_propose(string,string,address,bytes)" [label="propose(string,string,address,bytes)"]
+"3462_queue(uint256)" -> "3462_state(uint256)"
+"3462_castVoteWithReason(uint256,uint8,string)" -> "3462__castVote(address,uint256,uint8,string)"
+"3462_castVote(uint256,uint8)" -> "3462__castVote(address,uint256,uint8,string)"
+"3462_execute(uint256)" -> "3462_state(uint256)"
+"3462__castVote(address,uint256,uint8,string)" -> "3462_state(uint256)"
+}subgraph cluster_4363_ILiquidationEngine {
+label = "ILiquidationEngine"
+"4363_liquidate(uint256)" [label="liquidate(uint256)"]
+"4363_liquidationPenaltyBps()" [label="liquidationPenaltyBps()"]
+}subgraph cluster_4492_ILimitOrderBook {
+label = "ILimitOrderBook"
+"4492_getOrder(uint256)" [label="getOrder(uint256)"]
+"4492_cancelOrder(uint256)" [label="cancelOrder(uint256)"]
+"4492_placeOrder(bytes32,ILimitOrderBook.OrderType,bool,uint256,uint256,uint256,uint256)" [label="placeOrder(bytes32,ILimitOrderBook.OrderType,bool,uint256,uint256,uint256,uint256)"]
+}subgraph cluster_1039_IERC20Metadata {
+label = "IERC20Metadata"
+"1039_symbol()" [label="symbol()"]
+"1039_name()" [label="name()"]
+"1039_decimals()" [label="decimals()"]
+}subgraph cluster_4880_IVLPVault {
+label = "IVLPVault"
+"4880_deposit(uint256)" [label="deposit(uint256)"]
+"4880_totalAssets()" [label="totalAssets()"]
+"4880_withdraw(uint256)" [label="withdraw(uint256)"]
+"4880_sharePrice()" [label="sharePrice()"]
+}subgraph cluster_147_Ownable {
+label = "Ownable"
+"147_owner()" [label="owner()"]
+"147_constructor(address)" [label="constructor(address)"]
+"147__transferOwnership(address)" [label="_transferOwnership(address)"]
+"147_renounceOwnership()" [label="renounceOwnership()"]
+"147_transferOwnership(address)" [label="transferOwnership(address)"]
+"147__checkOwner()" [label="_checkOwner()"]
+"147_constructor(address)" -> "147__transferOwnership(address)"
+"147_transferOwnership(address)" -> "147_onlyOwner()"
+"147_renounceOwnership()" -> "147_onlyOwner()"
+"147__checkOwner()" -> "147_owner()"
+"147_transferOwnership(address)" -> "147__transferOwnership(address)"
+"147__checkOwner()" -> "147__msgSender()"
+"147_renounceOwnership()" -> "147__transferOwnership(address)"
+}subgraph cluster_8343_VestingVault {
+label = "VestingVault"
+"8343_revoke(uint256)" [label="revoke(uint256)"]
+"8343_release(uint256)" [label="release(uint256)"]
+"8343_vestedAmount(uint256)" [label="vestedAmount(uint256)"]
+"8343_getSchedulesByBeneficiary(address)" [label="getSchedulesByBeneficiary(address)"]
+"8343_releasableAmount(uint256)" [label="releasableAmount(uint256)"]
+"8343_createSchedule(address,uint256,uint256,uint256,uint256,bool)" [label="createSchedule(address,uint256,uint256,uint256,uint256,bool)"]
+"8343_constructor(address,address)" [label="constructor(address,address)"]
+"8343_release(uint256)" -> "8343_releasableAmount(uint256)"
+"8343_release(uint256)" -> "8343_nonReentrant()"
+"8343_revoke(uint256)" -> "8343_onlyOwner()"
+"8343_revoke(uint256)" -> "8343_owner()"
+"8343_constructor(address,address)" -> "8343_constructor(address)"
+"8343_revoke(uint256)" -> "8343_vestedAmount(uint256)"
+"8343_createSchedule(address,uint256,uint256,uint256,uint256,bool)" -> "8343_onlyOwner()"
+"8343_releasableAmount(uint256)" -> "8343_vestedAmount(uint256)"
+}subgraph cluster_5272_AggregatorV3Interface {
+label = "AggregatorV3Interface"
+"5272_decimals()" [label="decimals()"]
+"5272_latestRoundData()" [label="latestRoundData()"]
+}subgraph cluster_7328_VARStaking {
+label = "VARStaking"
+"7328_withdrawPenalties(address)" [label="withdrawPenalties(address)"]
+"7328_unstake(uint256)" [label="unstake(uint256)"]
+"7328__userTotalBoosted(address)" [label="_userTotalBoosted(address)"]
+"7328_votingPower(address)" [label="votingPower(address)"]
+"7328_claimRewards()" [label="claimRewards()"]
+"7328_pendingRewards(address)" [label="pendingRewards(address)"]
+"7328_getStake(address,uint256)" [label="getStake(address,uint256)"]
+"7328_lastTimeRewardApplicable()" [label="lastTimeRewardApplicable()"]
+"7328_constructor(address,address)" [label="constructor(address,address)"]
+"7328_rewardPerBoostedAccrued()" [label="rewardPerBoostedAccrued()"]
+"7328_fundRewards(uint256,uint256)" [label="fundRewards(uint256,uint256)"]
+"7328_emergencyUnstake(uint256)" [label="emergencyUnstake(uint256)"]
+"7328_getUserStakes(address)" [label="getUserStakes(address)"]
+"7328_stake(uint256,IVARStaking.LockTier)" [label="stake(uint256,IVARStaking.LockTier)"]
+"7328_emergencyUnstake(uint256)" -> "7328_updateReward(address)"
+"7328_unstake(uint256)" -> "7328_nonReentrant()"
+"7328_votingPower(address)" -> "7328__userTotalBoosted(address)"
+"7328_claimRewards()" -> "7328_nonReentrant()"
+"7328_unstake(uint256)" -> "7328_updateReward(address)"
+"7328_pendingRewards(address)" -> "7328_rewardPerBoostedAccrued()"
+"7328_emergencyUnstake(uint256)" -> "7328_nonReentrant()"
+"7328_fundRewards(uint256,uint256)" -> "7328_updateReward(address)"
+"7328_constructor(address,address)" -> "7328_constructor(address)"
+"7328_stake(uint256,IVARStaking.LockTier)" -> "7328_nonReentrant()"
+"7328_rewardPerBoostedAccrued()" -> "7328_lastTimeRewardApplicable()"
+"7328_fundRewards(uint256,uint256)" -> "7328_onlyOwner()"
+"7328_claimRewards()" -> "7328_updateReward(address)"
+"7328_withdrawPenalties(address)" -> "7328_onlyOwner()"
+"7328_stake(uint256,IVARStaking.LockTier)" -> "7328_updateReward(address)"
+"7328_pendingRewards(address)" -> "7328__userTotalBoosted(address)"
+}subgraph cluster_1829_LiquidationEngine {
+label = "LiquidationEngine"
+"1829_liquidate(uint256)" [label="liquidate(uint256)"]
+"1829_liquidationPenaltyBps()" [label="liquidationPenaltyBps()"]
+"1829_constructor(address,address,address)" [label="constructor(address,address,address)"]
+"1829_setPenalty(uint256)" [label="setPenalty(uint256)"]
+"1829_liquidate(uint256)" -> "1829_nonReentrant()"
+"1829_setPenalty(uint256)" -> "1829_onlyOwner()"
+"1829_constructor(address,address,address)" -> "1829_constructor(address)"
+}subgraph cluster_6183_ReferralRegistry {
+label = "ReferralRegistry"
+"6183_currentTier(address)" [label="currentTier(address)"]
+"6183_accrueVolume(address,uint256,uint256)" [label="accrueVolume(address,uint256,uint256)"]
+"6183_tierCount()" [label="tierCount()"]
+"6183_claimRewards()" [label="claimRewards()"]
+"6183_setVariationalPro(address)" [label="setVariationalPro(address)"]
+"6183_setTier(uint256,uint256,uint256)" [label="setTier(uint256,uint256,uint256)"]
+"6183_registerCode(bytes32)" [label="registerCode(bytes32)"]
+"6183_constructor(address,address)" [label="constructor(address,address)"]
+"6183_linkReferee(address,bytes32)" [label="linkReferee(address,bytes32)"]
+"6183_accrueVolume(address,uint256,uint256)" -> "6183_onlyVariationalPro()"
+"6183_setTier(uint256,uint256,uint256)" -> "6183_onlyOwner()"
+"6183_setVariationalPro(address)" -> "6183_onlyOwner()"
+"6183_accrueVolume(address,uint256,uint256)" -> "6183_currentTier(address)"
+"6183_claimRewards()" -> "6183_nonReentrant()"
+"6183_constructor(address,address)" -> "6183_constructor(address)"
+}subgraph cluster_4008_IPriceOracle {
+label = "IPriceOracle"
+"4008_twap(bytes32,uint256)" [label="twap(bytes32,uint256)"]
+"4008_reportPrice(bytes32,uint256)" [label="reportPrice(bytes32,uint256)"]
+"4008_getPrice(bytes32)" [label="getPrice(bytes32)"]
+"4008_isStale(bytes32)" [label="isStale(bytes32)"]
+"4008_finalize(bytes32)" [label="finalize(bytes32)"]
+}subgraph cluster_1710_ReentrancyGuard {
+label = "ReentrancyGuard"
+"1710_constructor()" [label="constructor()"]
+"1710__reentrancyGuardEntered()" [label="_reentrancyGuardEntered()"]
+"1710__nonReentrantBefore()" [label="_nonReentrantBefore()"]
+"1710__nonReentrantAfter()" [label="_nonReentrantAfter()"]
+}subgraph cluster_4401_IMarginEngine {
+label = "IMarginEngine"
+"4401_isAtRisk(address)" [label="isAtRisk(address)"]
+"4401_toggleCrossMargin(bool)" [label="toggleCrossMargin(bool)"]
+"4401_updateEquity(address,uint256,uint256)" [label="updateEquity(address,uint256,uint256)"]
+"4401_healthFactor(address)" [label="healthFactor(address)"]
+"4401_isLiquidatable(address)" [label="isLiquidatable(address)"]
+}subgraph cluster_2869_VariationalPro {
+label = "VariationalPro"
+"2869_constructor(address,address,address)" [label="constructor(address,address,address)"]
+"2869_getUserPositions(address)" [label="getUserPositions(address)"]
+"2869_getUnrealizedPnL(uint256)" [label="getUnrealizedPnL(uint256)"]
+"2869_availableCollateral(address)" [label="availableCollateral(address)"]
+"2869_pause()" [label="pause()"]
+"2869_addMargin(uint256,uint256)" [label="addMargin(uint256,uint256)"]
+"2869_getLiquidationPrice(uint256)" [label="getLiquidationPrice(uint256)"]
+"2869__settleFunding(bytes32)" [label="_settleFunding(bytes32)"]
+"2869_getPosition(uint256)" [label="getPosition(uint256)"]
+"2869_updateFundingRate(bytes32,int256)" [label="updateFundingRate(bytes32,int256)"]
+"2869_setRFQAggregator(address)" [label="setRFQAggregator(address)"]
+"2869_withdrawRevenue(address)" [label="withdrawRevenue(address)"]
+"2869_closePosition(uint256,uint256)" [label="closePosition(uint256,uint256)"]
+"2869_withdrawCollateral(uint256)" [label="withdrawCollateral(uint256)"]
+"2869_liquidate(uint256)" [label="liquidate(uint256)"]
+"2869_openPosition(bytes32,bool,uint256,uint256,uint256)" [label="openPosition(bytes32,bool,uint256,uint256,uint256)"]
+"2869_unpause()" [label="unpause()"]
+"2869_addMarket(bytes32,string,uint256,int256)" [label="addMarket(bytes32,string,uint256,int256)"]
+"2869_depositCollateral(uint256)" [label="depositCollateral(uint256)"]
+"2869_closePosition(uint256,uint256)" -> "2869_nonReentrant()"
+"2869_openPosition(bytes32,bool,uint256,uint256,uint256)" -> "2869_nonReentrant()"
+"2869_liquidate(uint256)" -> "2869_nonReentrant()"
+"2869_depositCollateral(uint256)" -> "2869_nonReentrant()"
+"2869_updateFundingRate(bytes32,int256)" -> "2869__settleFunding(bytes32)"
+"2869_addMargin(uint256,uint256)" -> "2869_nonReentrant()"
+"2869_openPosition(bytes32,bool,uint256,uint256,uint256)" -> "2869_whenNotPaused()"
+"2869_setRFQAggregator(address)" -> "2869_onlyOwner()"
+"2869_unpause()" -> "2869__unpause()"
+"2869_constructor(address,address,address)" -> "2869_constructor(address)"
+"2869_depositCollateral(uint256)" -> "2869_whenNotPaused()"
+"2869_closePosition(uint256,uint256)" -> "2869__settleFunding(bytes32)"
+"2869_addMarket(bytes32,string,uint256,int256)" -> "2869_onlyOwner()"
+"2869_withdrawRevenue(address)" -> "2869_onlyOwner()"
+"2869_withdrawCollateral(uint256)" -> "2869_nonReentrant()"
+"2869_pause()" -> "2869__pause()"
+"2869_liquidate(uint256)" -> "2869__settleFunding(bytes32)"
+"2869_pause()" -> "2869_onlyOwner()"
+"2869_updateFundingRate(bytes32,int256)" -> "2869_onlyOwner()"
+"2869_unpause()" -> "2869_onlyOwner()"
+"2869_openPosition(bytes32,bool,uint256,uint256,uint256)" -> "2869__settleFunding(bytes32)"
+}subgraph cluster_5429_ChainlinkAdapter {
+label = "ChainlinkAdapter"
+"5429_constructor()" [label="constructor()"]
+"5429_getPrice(bytes32)" [label="getPrice(bytes32)"]
+"5429_setMaxStaleness(uint256)" [label="setMaxStaleness(uint256)"]
+"5429_setFeed(bytes32,address)" [label="setFeed(bytes32,address)"]
+"5429_constructor()" -> "5429_constructor(address)"
+"5429_setMaxStaleness(uint256)" -> "5429_onlyOwner()"
+"5429_setFeed(bytes32,address)" -> "5429_onlyOwner()"
+}subgraph cluster_1722_IERC165 {
+label = "IERC165"
+"1722_supportsInterface(bytes4)" [label="supportsInterface(bytes4)"]
+}subgraph cluster_5052_PositionMath {
+label = "PositionMath"
+"5052_liquidationPrice(IVariationalPro.Position)" [label="liquidationPrice(IVariationalPro.Position)"]
+"5052_calculatePnL(IVariationalPro.Position,uint256)" [label="calculatePnL(IVariationalPro.Position,uint256)"]
+"5052_isUndercollateralized(IVariationalPro.Position,uint256)" [label="isUndercollateralized(IVariationalPro.Position,uint256)"]
+"5052_isUndercollateralized(IVariationalPro.Position,uint256)" -> "5052_liquidationPrice(IVariationalPro.Position)"
+}subgraph cluster_4799_IVARStaking {
+label = "IVARStaking"
+"4799_totalBoostedStaked()" [label="totalBoostedStaked()"]
+"4799_stake(uint256,IVARStaking.LockTier)" [label="stake(uint256,IVARStaking.LockTier)"]
+"4799_unstake(uint256)" [label="unstake(uint256)"]
+"4799_votingPower(address)" [label="votingPower(address)"]
+"4799_claimRewards()" [label="claimRewards()"]
+"4799_emergencyUnstake(uint256)" [label="emergencyUnstake(uint256)"]
+"4799_getStake(address,uint256)" [label="getStake(address,uint256)"]
+"4799_getUserStakes(address)" [label="getUserStakes(address)"]
+"4799_pendingRewards(address)" [label="pendingRewards(address)"]
+}subgraph cluster_4674_IPointsDistributor {
+label = "IPointsDistributor"
+"4674_creditPoints(address,uint256,bytes32)" [label="creditPoints(address,uint256,bytes32)"]
+"4674_previewRedeem(uint256)" [label="previewRedeem(uint256)"]
+"4674_pointsOf(address)" [label="pointsOf(address)"]
+"4674_totalPointsIssued()" [label="totalPointsIssued()"]
+"4674_redeem(uint256)" [label="redeem(uint256)"]
+"4674_creditPointsBatch(address[],uint256[],bytes32)" [label="creditPointsBatch(address[],uint256[],bytes32)"]
+}subgraph cluster_7492_VARToken {
+label = "VARToken"
+"7492_removeMinter(address)" [label="removeMinter(address)"]
+"7492_constructor(address)" [label="constructor(address)"]
+"7492__update(address,address,uint256)" [label="_update(address,address,uint256)"]
+"7492_pause()" [label="pause()"]
+"7492_addMinter(address)" [label="addMinter(address)"]
+"7492_unpause()" [label="unpause()"]
+"7492_mint(address,uint256)" [label="mint(address,uint256)"]
+"7492_addMinter(address)" -> "7492_onlyOwner()"
+"7492_unpause()" -> "7492__unpause()"
+"7492_mint(address,uint256)" -> "7492_whenNotPaused()"
+"7492_unpause()" -> "7492_onlyOwner()"
+"7492_pause()" -> "7492__pause()"
+"7492_constructor(address)" -> "7492_constructor(address)"
+"7492__update(address,address,uint256)" -> "7492__update(address,address,uint256)"
+"7492_mint(address,uint256)" -> "7492_totalSupply()"
+"7492_constructor(address)" -> "7492_constructor(string,string)"
+"7492_mint(address,uint256)" -> "7492_onlyMinter()"
+"7492_mint(address,uint256)" -> "7492__mint(address,uint256)"
+"7492_removeMinter(address)" -> "7492_onlyOwner()"
+"7492_pause()" -> "7492_onlyOwner()"
+"7492__update(address,address,uint256)" -> "7492_whenNotPaused()"
+}subgraph cluster_967_IERC20 {
+label = "IERC20"
+"967_totalSupply()" [label="totalSupply()"]
+"967_balanceOf(address)" [label="balanceOf(address)"]
+"967_approve(address,uint256)" [label="approve(address,uint256)"]
+"967_allowance(address,address)" [label="allowance(address,address)"]
+"967_transfer(address,uint256)" [label="transfer(address,uint256)"]
+"967_transferFrom(address,address,uint256)" [label="transferFrom(address,address,uint256)"]
+}subgraph cluster_5712_LimitOrderBook {
+label = "LimitOrderBook"
+"5712_fillOrder(uint256,uint256)" [label="fillOrder(uint256,uint256)"]
+"5712_getOrder(uint256)" [label="getOrder(uint256)"]
+"5712_cancelOrder(uint256)" [label="cancelOrder(uint256)"]
+"5712_constructor()" [label="constructor()"]
+"5712_setKeeper(address,bool)" [label="setKeeper(address,bool)"]
+"5712_placeOrder(bytes32,ILimitOrderBook.OrderType,bool,uint256,uint256,uint256,uint256)" [label="placeOrder(bytes32,ILimitOrderBook.OrderType,bool,uint256,uint256,uint256,uint256)"]
+"5712_getOrdersByTrader(address)" [label="getOrdersByTrader(address)"]
+"5712_cancelOrder(uint256)" -> "5712_nonReentrant()"
+"5712_setKeeper(address,bool)" -> "5712_onlyOwner()"
+"5712_fillOrder(uint256,uint256)" -> "5712_onlyKeeper()"
+"5712_constructor()" -> "5712_constructor(address)"
+"5712_fillOrder(uint256,uint256)" -> "5712_nonReentrant()"
+"5712_placeOrder(bytes32,ILimitOrderBook.OrderType,bool,uint256,uint256,uint256,uint256)" -> "5712_nonReentrant()"
+}subgraph cluster_3933_IInsuranceFund {
+label = "IInsuranceFund"
+"3933_socializeLoss(uint256,bytes32,uint256)" [label="socializeLoss(uint256,bytes32,uint256)"]
+"3933_deposit(uint256)" [label="deposit(uint256)"]
+"3933_isHealthy()" [label="isHealthy()"]
+"3933_requestWithdrawal(uint256)" [label="requestWithdrawal(uint256)"]
+"3933_totalAssets()" [label="totalAssets()"]
+"3933_balanceOf(address)" [label="balanceOf(address)"]
+"3933_withdraw()" [label="withdraw()"]
+"3933_sharePrice()" [label="sharePrice()"]
+"3933_totalShares()" [label="totalShares()"]
+"3933_receiveFee(uint256,bytes32)" [label="receiveFee(uint256,bytes32)"]
+}subgraph cluster_1503_SafeERC20 {
+label = "SafeERC20"
+"1503__callOptionalReturnBool(IERC20,bytes)" [label="_callOptionalReturnBool(IERC20,bytes)"]
+"1503_transferAndCallRelaxed(IERC1363,address,uint256,bytes)" [label="transferAndCallRelaxed(IERC1363,address,uint256,bytes)"]
+"1503_approveAndCallRelaxed(IERC1363,address,uint256,bytes)" [label="approveAndCallRelaxed(IERC1363,address,uint256,bytes)"]
+"1503_transferFromAndCallRelaxed(IERC1363,address,address,uint256,bytes)" [label="transferFromAndCallRelaxed(IERC1363,address,address,uint256,bytes)"]
+"1503_safeTransferFrom(IERC20,address,address,uint256)" [label="safeTransferFrom(IERC20,address,address,uint256)"]
+"1503_safeTransfer(IERC20,address,uint256)" [label="safeTransfer(IERC20,address,uint256)"]
+"1503_safeIncreaseAllowance(IERC20,address,uint256)" [label="safeIncreaseAllowance(IERC20,address,uint256)"]
+"1503_forceApprove(IERC20,address,uint256)" [label="forceApprove(IERC20,address,uint256)"]
+"1503__callOptionalReturn(IERC20,bytes)" [label="_callOptionalReturn(IERC20,bytes)"]
+"1503_trySafeTransfer(IERC20,address,uint256)" [label="trySafeTransfer(IERC20,address,uint256)"]
+"1503_safeDecreaseAllowance(IERC20,address,uint256)" [label="safeDecreaseAllowance(IERC20,address,uint256)"]
+"1503_trySafeTransferFrom(IERC20,address,address,uint256)" [label="trySafeTransferFrom(IERC20,address,address,uint256)"]
+"1503_trySafeTransferFrom(IERC20,address,address,uint256)" -> "1503__callOptionalReturnBool(IERC20,bytes)"
+"1503_forceApprove(IERC20,address,uint256)" -> "1503__callOptionalReturnBool(IERC20,bytes)"
+"1503_safeDecreaseAllowance(IERC20,address,uint256)" -> "1503_forceApprove(IERC20,address,uint256)"
+"1503_safeTransferFrom(IERC20,address,address,uint256)" -> "1503__callOptionalReturn(IERC20,bytes)"
+"1503_trySafeTransfer(IERC20,address,uint256)" -> "1503__callOptionalReturnBool(IERC20,bytes)"
+"1503_approveAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "1503_forceApprove(IERC20,address,uint256)"
+"1503_forceApprove(IERC20,address,uint256)" -> "1503__callOptionalReturn(IERC20,bytes)"
+"1503_safeIncreaseAllowance(IERC20,address,uint256)" -> "1503_forceApprove(IERC20,address,uint256)"
+"1503_transferFromAndCallRelaxed(IERC1363,address,address,uint256,bytes)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"1503_transferAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"1503_safeTransfer(IERC20,address,uint256)" -> "1503__callOptionalReturn(IERC20,bytes)"
+}subgraph cluster_4063_IRFQAggregator {
+label = "IRFQAggregator"
+"4063_getBestPrice(bytes32,bool,uint256)" [label="getBestPrice(bytes32,bool,uint256)"]
+"4063_addSource(address,string)" [label="addSource(address,string)"]
+"4063_getMarkPrice(bytes32)" [label="getMarkPrice(bytes32)"]
+"4063_getAllQuotes(bytes32,bool,uint256)" [label="getAllQuotes(bytes32,bool,uint256)"]
+"4063_removeSource(address)" [label="removeSource(address)"]
+}subgraph cluster_4833_IVARToken {
+label = "IVARToken"
+"4833_burn(uint256)" [label="burn(uint256)"]
+"4833_balanceOf(address)" [label="balanceOf(address)"]
+"4833_burnFrom(address,uint256)" [label="burnFrom(address,uint256)"]
+"4833_totalSupply()" [label="totalSupply()"]
+"4833_mint(address,uint256)" [label="mint(address,uint256)"]
+}subgraph cluster_229_IERC1363 {
+label = "IERC1363"
+"229_approveAndCall(address,uint256)" [label="approveAndCall(address,uint256)"]
+"229_transferFromAndCall(address,address,uint256)" [label="transferFromAndCall(address,address,uint256)"]
+"229_transferAndCall(address,uint256,bytes)" [label="transferAndCall(address,uint256,bytes)"]
+"229_approveAndCall(address,uint256,bytes)" [label="approveAndCall(address,uint256,bytes)"]
+"229_transferAndCall(address,uint256)" [label="transferAndCall(address,uint256)"]
+"229_transferFromAndCall(address,address,uint256,bytes)" [label="transferFromAndCall(address,address,uint256,bytes)"]
+}subgraph cluster_4197_IVariationalPro {
+label = "IVariationalPro"
+"4197_depositCollateral(uint256)" [label="depositCollateral(uint256)"]
+"4197_getUserPositions(address)" [label="getUserPositions(address)"]
+"4197_withdrawCollateral(uint256)" [label="withdrawCollateral(uint256)"]
+"4197_closePosition(uint256,uint256)" [label="closePosition(uint256,uint256)"]
+"4197_openPosition(bytes32,bool,uint256,uint256,uint256)" [label="openPosition(bytes32,bool,uint256,uint256,uint256)"]
+"4197_getLiquidationPrice(uint256)" [label="getLiquidationPrice(uint256)"]
+"4197_getUnrealizedPnL(uint256)" [label="getUnrealizedPnL(uint256)"]
+"4197_liquidate(uint256)" [label="liquidate(uint256)"]
+"4197_availableCollateral(address)" [label="availableCollateral(address)"]
+"4197_getPosition(uint256)" [label="getPosition(uint256)"]
+"4197_addMargin(uint256,uint256)" [label="addMargin(uint256,uint256)"]
+}subgraph cluster_1641_Pausable {
+label = "Pausable"
+"1641_paused()" [label="paused()"]
+"1641__requirePaused()" [label="_requirePaused()"]
+"1641__pause()" [label="_pause()"]
+"1641__requireNotPaused()" [label="_requireNotPaused()"]
+"1641__unpause()" [label="_unpause()"]
+"1641__requireNotPaused()" -> "1641_paused()"
+"1641__unpause()" -> "1641_whenPaused()"
+"1641__requirePaused()" -> "1641_paused()"
+"1641__unpause()" -> "1641__msgSender()"
+"1641__pause()" -> "1641__msgSender()"
+"1641__pause()" -> "1641_whenNotPaused()"
+}subgraph cluster_7661_Multicall {
+label = "Multicall"
+"7661_tryAggregate(bool,Multicall.Call[])" [label="tryAggregate(bool,Multicall.Call[])"]
+"7661_aggregate(Multicall.Call[])" [label="aggregate(Multicall.Call[])"]
+"7661_getBlockNumber()" [label="getBlockNumber()"]
+"7661_getCurrentBlockTimestamp()" [label="getCurrentBlockTimestamp()"]
+}subgraph cluster_6511_PointsDistributor {
+label = "PointsDistributor"
+"6511_setKeeper(address,bool)" [label="setKeeper(address,bool)"]
+"6511_fundPool(uint256)" [label="fundPool(uint256)"]
+"6511_constructor(address,address)" [label="constructor(address,address)"]
+"6511_creditPointsBatch(address[],uint256[],bytes32)" [label="creditPointsBatch(address[],uint256[],bytes32)"]
+"6511_previewRedeem(uint256)" [label="previewRedeem(uint256)"]
+"6511_creditPoints(address,uint256,bytes32)" [label="creditPoints(address,uint256,bytes32)"]
+"6511_setRedemptionRate(uint256)" [label="setRedemptionRate(uint256)"]
+"6511_redeem(uint256)" [label="redeem(uint256)"]
+"6511_creditPointsBatch(address[],uint256[],bytes32)" -> "6511_onlyKeeper()"
+"6511_creditPoints(address,uint256,bytes32)" -> "6511_onlyKeeper()"
+"6511_redeem(uint256)" -> "6511_nonReentrant()"
+"6511_setKeeper(address,bool)" -> "6511_onlyOwner()"
+"6511_creditPointsBatch(address[],uint256[],bytes32)" -> "6511_creditPoints(address,uint256,bytes32)"
+"6511_setRedemptionRate(uint256)" -> "6511_onlyOwner()"
+"6511_redeem(uint256)" -> "6511_previewRedeem(uint256)"
+"6511_constructor(address,address)" -> "6511_constructor(address)"
+}subgraph cluster_3824_VariationalTimelock {
+label = "VariationalTimelock"
+"3824_setPendingAdmin(address)" [label="setPendingAdmin(address)"]
+"3824_cancelTransaction(address,uint256,bytes,uint256)" [label="cancelTransaction(address,uint256,bytes,uint256)"]
+"3824_receive()" [label="receive()"]
+"3824_delay()" [label="delay()"]
+"3824_acceptAdmin()" [label="acceptAdmin()"]
+"3824_executeTransaction(address,uint256,bytes,uint256)" [label="executeTransaction(address,uint256,bytes,uint256)"]
+"3824_queueTransaction(address,uint256,bytes,uint256)" [label="queueTransaction(address,uint256,bytes,uint256)"]
+"3824_setDelay(uint256)" [label="setDelay(uint256)"]
+"3824_constructor(address,uint256)" [label="constructor(address,uint256)"]
+"3824_cancelTransaction(address,uint256,bytes,uint256)" -> "3824_onlyAdmin()"
+"3824_setPendingAdmin(address)" -> "3824_onlyAdmin()"
+"3824_queueTransaction(address,uint256,bytes,uint256)" -> "3824_onlyAdmin()"
+"3824_executeTransaction(address,uint256,bytes,uint256)" -> "3824_onlyAdmin()"
+"3824_setDelay(uint256)" -> "3824_onlyAdmin()"
+}subgraph cluster_4340_IVariationalGovernor {
+label = "IVariationalGovernor"
+"4340_getProposal(uint256)" [label="getProposal(uint256)"]
+"4340_castVote(uint256,uint8)" [label="castVote(uint256,uint8)"]
+"4340_castVoteWithReason(uint256,uint8,string)" [label="castVoteWithReason(uint256,uint8,string)"]
+"4340_execute(uint256)" [label="execute(uint256)"]
+"4340_cancel(uint256)" [label="cancel(uint256)"]
+"4340_state(uint256)" [label="state(uint256)"]
+"4340_proposalCount()" [label="proposalCount()"]
+"4340_propose(string,string,address,bytes)" [label="propose(string,string,address,bytes)"]
+"4340_queue(uint256)" [label="queue(uint256)"]
+}subgraph cluster_1013_ERC20Burnable {
+label = "ERC20Burnable"
+"1013_burn(uint256)" [label="burn(uint256)"]
+"1013_burnFrom(address,uint256)" [label="burnFrom(address,uint256)"]
+"1013_burnFrom(address,uint256)" -> "1013__burn(address,uint256)"
+"1013_burnFrom(address,uint256)" -> "1013__spendAllowance(address,address,uint256)"
+"1013_burnFrom(address,uint256)" -> "1013__msgSender()"
+"1013_burn(uint256)" -> "1013__msgSender()"
+"1013_burn(uint256)" -> "1013__burn(address,uint256)"
+}subgraph cluster_4598_IReferralRegistry {
+label = "IReferralRegistry"
+"4598_linkReferee(address,bytes32)" [label="linkReferee(address,bytes32)"]
+"4598_pendingRewards(address)" [label="pendingRewards(address)"]
+"4598_accrueVolume(address,uint256,uint256)" [label="accrueVolume(address,uint256,uint256)"]
+"4598_registerCode(bytes32)" [label="registerCode(bytes32)"]
+"4598_claimRewards()" [label="claimRewards()"]
+"4598_referrerOf(address)" [label="referrerOf(address)"]
+"4598_referredVolume(address)" [label="referredVolume(address)"]
+"4598_currentTier(address)" [label="currentTier(address)"]
+"4598_codeOwner(bytes32)" [label="codeOwner(bytes32)"]
+}subgraph cluster_889_ERC20 {
+label = "ERC20"
+"889__mint(address,uint256)" [label="_mint(address,uint256)"]
+"889__approve(address,address,uint256)" [label="_approve(address,address,uint256)"]
+"889_transferFrom(address,address,uint256)" [label="transferFrom(address,address,uint256)"]
+"889_decimals()" [label="decimals()"]
+"889_constructor(string,string)" [label="constructor(string,string)"]
+"889_symbol()" [label="symbol()"]
+"889_totalSupply()" [label="totalSupply()"]
+"889_name()" [label="name()"]
+"889__transfer(address,address,uint256)" [label="_transfer(address,address,uint256)"]
+"889__burn(address,uint256)" [label="_burn(address,uint256)"]
+"889__update(address,address,uint256)" [label="_update(address,address,uint256)"]
+"889__approve(address,address,uint256,bool)" [label="_approve(address,address,uint256,bool)"]
+"889_transfer(address,uint256)" [label="transfer(address,uint256)"]
+"889_balanceOf(address)" [label="balanceOf(address)"]
+"889__spendAllowance(address,address,uint256)" [label="_spendAllowance(address,address,uint256)"]
+"889_approve(address,uint256)" [label="approve(address,uint256)"]
+"889_allowance(address,address)" [label="allowance(address,address)"]
+"889__spendAllowance(address,address,uint256)" -> "889__approve(address,address,uint256,bool)"
+"889__burn(address,uint256)" -> "889__update(address,address,uint256)"
+"889_approve(address,uint256)" -> "889__approve(address,address,uint256)"
+"889_transferFrom(address,address,uint256)" -> "889__transfer(address,address,uint256)"
+"889__spendAllowance(address,address,uint256)" -> "889_allowance(address,address)"
+"889_transferFrom(address,address,uint256)" -> "889__msgSender()"
+"889_transfer(address,uint256)" -> "889__transfer(address,address,uint256)"
+"889__mint(address,uint256)" -> "889__update(address,address,uint256)"
+"889__transfer(address,address,uint256)" -> "889__update(address,address,uint256)"
+"889__approve(address,address,uint256)" -> "889__approve(address,address,uint256,bool)"
+"889_transfer(address,uint256)" -> "889__msgSender()"
+"889_approve(address,uint256)" -> "889__msgSender()"
+"889_transferFrom(address,address,uint256)" -> "889__spendAllowance(address,address,uint256)"
+}subgraph cluster_7931_VLPVault {
+label = "VLPVault"
+"7931_setWithdrawalCooldown(uint256)" [label="setWithdrawalCooldown(uint256)"]
+"7931_deposit(uint256)" [label="deposit(uint256)"]
+"7931_accrueYield(uint256)" [label="accrueYield(uint256)"]
+"7931_totalAssets()" [label="totalAssets()"]
+"7931_constructor(address)" [label="constructor(address)"]
+"7931_sharePrice()" [label="sharePrice()"]
+"7931_withdraw(uint256)" [label="withdraw(uint256)"]
+"7931_withdraw(uint256)" -> "7931__burn(address,uint256)"
+"7931_withdraw(uint256)" -> "7931_sharePrice()"
+"7931_withdraw(uint256)" -> "7931_nonReentrant()"
+"7931_constructor(address)" -> "7931_constructor(address)"
+"7931_sharePrice()" -> "7931_totalSupply()"
+"7931_deposit(uint256)" -> "7931_nonReentrant()"
+"7931_deposit(uint256)" -> "7931__mint(address,uint256)"
+"7931_setWithdrawalCooldown(uint256)" -> "7931_onlyOwner()"
+"7931_deposit(uint256)" -> "7931_sharePrice()"
+"7931_accrueYield(uint256)" -> "7931_onlyOwner()"
+"7931_constructor(address)" -> "7931_constructor(string,string)"
+}subgraph cluster_1533_Context {
+label = "Context"
+"1533__msgData()" [label="_msgData()"]
+"1533__contextSuffixLength()" [label="_contextSuffixLength()"]
+"1533__msgSender()" [label="_msgSender()"]
+}subgraph cluster_solidity {
+label = "[Solidity]"
+"gas()" 
+"revert OwnableInvalidOwner(address)" 
+"revert ERC20InvalidApprover(address)" 
+"require(bool,string)" 
+"revert ERC20InsufficientAllowance(address,uint256,uint256)" 
+"returndatacopy(uint256,uint256,uint256)" 
+"revert ERC20InvalidSpender(address)" 
+"revert ReentrancyGuardReentrantCall()" 
+"keccak256(bytes)" 
+"call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)" 
+"revert ExpectedPause()" 
+"abi.encodeCall()" 
+"abi.encode()" 
+"revert ERC20InvalidReceiver(address)" 
+"returndatasize()" 
+"code(address)" 
+"revert SafeERC20FailedDecreaseAllowance(address,uint256,uint256)" 
+"revert EnforcedPause()" 
+"revert OwnableUnauthorizedAccount(address)" 
+"revert ERC20InvalidSender(address)" 
+"revert SafeERC20FailedOperation(address)" 
+"mload(uint256)" 
+"revert ERC20InsufficientBalance(address,uint256,uint256)" 
+"revert(uint256,uint256)" 
+"1503_forceApprove(IERC20,address,uint256)" -> "abi.encodeCall()"
+"6511_creditPointsBatch(address[],uint256[],bytes32)" -> "require(bool,string)"
+"1710__nonReentrantBefore()" -> "revert ReentrancyGuardReentrantCall()"
+"1503__callOptionalReturn(IERC20,bytes)" -> "revert SafeERC20FailedOperation(address)"
+"3824_acceptAdmin()" -> "require(bool,string)"
+"7931_withdraw(uint256)" -> "require(bool,string)"
+"7931_deposit(uint256)" -> "require(bool,string)"
+"1503_trySafeTransfer(IERC20,address,uint256)" -> "abi.encodeCall()"
+"3462_cancel(uint256)" -> "require(bool,string)"
+"2869_withdrawCollateral(uint256)" -> "require(bool,string)"
+"6183_linkReferee(address,bytes32)" -> "require(bool,string)"
+"1503__callOptionalReturn(IERC20,bytes)" -> "returndatasize()"
+"1641__requirePaused()" -> "revert ExpectedPause()"
+"7328_emergencyUnstake(uint256)" -> "require(bool,string)"
+"2869_liquidate(uint256)" -> "require(bool,string)"
+"3824_cancelTransaction(address,uint256,bytes,uint256)" -> "abi.encode()"
+"147_transferOwnership(address)" -> "revert OwnableInvalidOwner(address)"
+"1503_transferFromAndCallRelaxed(IERC1363,address,address,uint256,bytes)" -> "revert SafeERC20FailedOperation(address)"
+"1503__callOptionalReturn(IERC20,bytes)" -> "mload(uint256)"
+"1503_safeDecreaseAllowance(IERC20,address,uint256)" -> "revert SafeERC20FailedDecreaseAllowance(address,uint256,uint256)"
+"6511_setRedemptionRate(uint256)" -> "require(bool,string)"
+"3462_queue(uint256)" -> "require(bool,string)"
+"147_constructor(address)" -> "revert OwnableInvalidOwner(address)"
+"8343_release(uint256)" -> "require(bool,string)"
+"3462_propose(string,string,address,bytes)" -> "require(bool,string)"
+"7328_fundRewards(uint256,uint256)" -> "require(bool,string)"
+"3824_constructor(address,uint256)" -> "require(bool,string)"
+"889__transfer(address,address,uint256)" -> "revert ERC20InvalidReceiver(address)"
+"1503_transferAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "revert SafeERC20FailedOperation(address)"
+"2869_depositCollateral(uint256)" -> "require(bool,string)"
+"1503__callOptionalReturn(IERC20,bytes)" -> "revert(uint256,uint256)"
+"8343_createSchedule(address,uint256,uint256,uint256,uint256,bool)" -> "require(bool,string)"
+"1503_approveAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "code(address)"
+"6183_registerCode(bytes32)" -> "require(bool,string)"
+"1503_safeTransfer(IERC20,address,uint256)" -> "abi.encodeCall()"
+"1503__callOptionalReturnBool(IERC20,bytes)" -> "returndatasize()"
+"6183_setTier(uint256,uint256,uint256)" -> "require(bool,string)"
+"1503__callOptionalReturnBool(IERC20,bytes)" -> "mload(uint256)"
+"3824_setDelay(uint256)" -> "require(bool,string)"
+"5712_fillOrder(uint256,uint256)" -> "require(bool,string)"
+"3824_executeTransaction(address,uint256,bytes,uint256)" -> "abi.encode()"
+"1503__callOptionalReturn(IERC20,bytes)" -> "call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)"
+"5712_cancelOrder(uint256)" -> "require(bool,string)"
+"1503_transferFromAndCallRelaxed(IERC1363,address,address,uint256,bytes)" -> "code(address)"
+"889__burn(address,uint256)" -> "revert ERC20InvalidSender(address)"
+"3462_execute(uint256)" -> "require(bool,string)"
+"1503__callOptionalReturnBool(IERC20,bytes)" -> "code(address)"
+"2869_addMargin(uint256,uint256)" -> "require(bool,string)"
+"5712_placeOrder(bytes32,ILimitOrderBook.OrderType,bool,uint256,uint256,uint256,uint256)" -> "require(bool,string)"
+"889__spendAllowance(address,address,uint256)" -> "revert ERC20InsufficientAllowance(address,uint256,uint256)"
+"1503_safeTransferFrom(IERC20,address,address,uint256)" -> "abi.encodeCall()"
+"3824_executeTransaction(address,uint256,bytes,uint256)" -> "keccak256(bytes)"
+"3824_queueTransaction(address,uint256,bytes,uint256)" -> "keccak256(bytes)"
+"7931_setWithdrawalCooldown(uint256)" -> "require(bool,string)"
+"2869_openPosition(bytes32,bool,uint256,uint256,uint256)" -> "require(bool,string)"
+"889__mint(address,uint256)" -> "revert ERC20InvalidReceiver(address)"
+"3824_cancelTransaction(address,uint256,bytes,uint256)" -> "keccak256(bytes)"
+"1503_transferAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "code(address)"
+"7328_unstake(uint256)" -> "require(bool,string)"
+"7328_stake(uint256,IVARStaking.LockTier)" -> "require(bool,string)"
+"1503__callOptionalReturn(IERC20,bytes)" -> "returndatacopy(uint256,uint256,uint256)"
+"7661_aggregate(Multicall.Call[])" -> "require(bool,string)"
+"8343_revoke(uint256)" -> "require(bool,string)"
+"1503__callOptionalReturnBool(IERC20,bytes)" -> "call(uint256,uint256,uint256,uint256,uint256,uint256,uint256)"
+"3462__castVote(address,uint256,uint8,string)" -> "require(bool,string)"
+"889__transfer(address,address,uint256)" -> "revert ERC20InvalidSender(address)"
+"2869_closePosition(uint256,uint256)" -> "require(bool,string)"
+"7328_claimRewards()" -> "require(bool,string)"
+"1503__callOptionalReturn(IERC20,bytes)" -> "code(address)"
+"1829_setPenalty(uint256)" -> "require(bool,string)"
+"889__approve(address,address,uint256,bool)" -> "revert ERC20InvalidSpender(address)"
+"6511_creditPoints(address,uint256,bytes32)" -> "require(bool,string)"
+"6511_redeem(uint256)" -> "require(bool,string)"
+"7661_tryAggregate(bool,Multicall.Call[])" -> "require(bool,string)"
+"3824_queueTransaction(address,uint256,bytes,uint256)" -> "abi.encode()"
+"1503__callOptionalReturn(IERC20,bytes)" -> "gas()"
+"889__approve(address,address,uint256,bool)" -> "revert ERC20InvalidApprover(address)"
+"3824_executeTransaction(address,uint256,bytes,uint256)" -> "require(bool,string)"
+"1641__requireNotPaused()" -> "revert EnforcedPause()"
+"2869_addMarket(bytes32,string,uint256,int256)" -> "require(bool,string)"
+"1503_approveAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "revert SafeERC20FailedOperation(address)"
+"1503__callOptionalReturnBool(IERC20,bytes)" -> "gas()"
+"3462_state(uint256)" -> "require(bool,string)"
+"1503_trySafeTransferFrom(IERC20,address,address,uint256)" -> "abi.encodeCall()"
+"3824_queueTransaction(address,uint256,bytes,uint256)" -> "require(bool,string)"
+"889__update(address,address,uint256)" -> "revert ERC20InsufficientBalance(address,uint256,uint256)"
+"6183_claimRewards()" -> "require(bool,string)"
+"7492_mint(address,uint256)" -> "require(bool,string)"
+"147__checkOwner()" -> "revert OwnableUnauthorizedAccount(address)"
+"5429_getPrice(bytes32)" -> "require(bool,string)"
+}"8343_revoke(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"8343_createSchedule(address,uint256,uint256,uint256,uint256,bool)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"8343_release(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"3462_queue(uint256)" -> "3824_delay()"
+"5429_getPrice(bytes32)" -> "5272_decimals()"
+"2869_closePosition(uint256,uint256)" -> "5052_calculatePnL(IVariationalPro.Position,uint256)"
+"5429_getPrice(bytes32)" -> "5272_latestRoundData()"
+"6183_claimRewards()" -> "1503_safeTransfer(IERC20,address,uint256)"
+"7328_emergencyUnstake(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"7931_accrueYield(uint256)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"2869_liquidate(uint256)" -> "5052_isUndercollateralized(IVariationalPro.Position,uint256)"
+"2869_getUnrealizedPnL(uint256)" -> "5052_calculatePnL(IVariationalPro.Position,uint256)"
+"2869_liquidate(uint256)" -> "4063_getMarkPrice(bytes32)"
+"1503_safeDecreaseAllowance(IERC20,address,uint256)" -> "967_allowance(address,address)"
+"6511_redeem(uint256)" -> "967_balanceOf(address)"
+"2869_depositCollateral(uint256)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"3462__castVote(address,uint256,uint8,string)" -> "4799_votingPower(address)"
+"2869_liquidate(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"2869_getUnrealizedPnL(uint256)" -> "4063_getMarkPrice(bytes32)"
+"7931_withdraw(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"6511_redeem(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"1503_safeIncreaseAllowance(IERC20,address,uint256)" -> "967_allowance(address,address)"
+"2869_withdrawRevenue(address)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"2869_closePosition(uint256,uint256)" -> "4063_getBestPrice(bytes32,bool,uint256)"
+"7931_deposit(uint256)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"1503_transferAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "229_transferAndCall(address,uint256,bytes)"
+"2869_getLiquidationPrice(uint256)" -> "5052_liquidationPrice(IVariationalPro.Position)"
+"3462_execute(uint256)" -> "3824_executeTransaction(address,uint256,bytes,uint256)"
+"2869_openPosition(bytes32,bool,uint256,uint256,uint256)" -> "4063_getBestPrice(bytes32,bool,uint256)"
+"7328_fundRewards(uint256,uint256)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"2869_withdrawCollateral(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"3462_propose(string,string,address,bytes)" -> "4799_votingPower(address)"
+"7328_stake(uint256,IVARStaking.LockTier)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"7328_unstake(uint256)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"6511_fundPool(uint256)" -> "1503_safeTransferFrom(IERC20,address,address,uint256)"
+"1503_approveAndCallRelaxed(IERC1363,address,uint256,bytes)" -> "229_approveAndCall(address,uint256,bytes)"
+"7328_claimRewards()" -> "1503_safeTransfer(IERC20,address,uint256)"
+"3462_queue(uint256)" -> "3824_queueTransaction(address,uint256,bytes,uint256)"
+"7328_withdrawPenalties(address)" -> "1503_safeTransfer(IERC20,address,uint256)"
+"1503_transferFromAndCallRelaxed(IERC1363,address,address,uint256,bytes)" -> "229_transferFromAndCall(address,address,uint256,bytes)"subgraph cluster_toplevel {
+label = "[Top Level]"
+}
+}

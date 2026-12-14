@@ -1,0 +1,61 @@
+⇾ Reading the configuration file at: medusa.json
+⇾ Compiling targets with crytic-compile
+⇾ Running command:
+C:\Users\proje\AppData\Local\Temp\rwamarket-medusa-63ed3d46b2e64b9cbd3a19a01ff8f2f3\.venv\Scripts\crytic-compile.exe . --export-format solc
+⇾ Finished compiling targets in 36s
+⇾ artifacts: Medusa is running against a new set of build artifacts
+⇾ Running with a timeout of 30 seconds
+⇾ Setting up test chain
+⇾ Finished setting up test chain
+⇾ Creating corpus...
+⇾ Fuzzing with 4 workers
+⇾ [NOT STARTED] Property Test: TokenProperties.property_tokenSupplyConserved()
+⇾ [NOT STARTED] Property Test: VestingProperties.property_grantFundsConserved()
+⇾ [NOT STARTED] Property Test: VestingProperties.property_grantsFullyBacked()
+⇾ [NOT STARTED] Property Test: LiquidityProperties.property_assetsMatchTokenBalance()
+⇾ [NOT STARTED] Property Test: LiquidityProperties.property_collateralConserved()
+⇾ fuzz: elapsed:       0s, calls:          0 (     0/sec), seq/s:      0, branches:    588, corpus:     0, failures: 0/0, gas/s:            0
+⇾ [NOT STARTED] Property Test: StakingProperties.property_boostedStakeMatchesVotingPower()
+⇾ [NOT STARTED] Property Test: StakingProperties.property_stakeAndPenaltiesBacked()
+⇾ [NOT STARTED] Assertion Test: TokenProperties.burnVar(uint256)
+⇾ [NOT STARTED] Assertion Test: TokenProperties.mintVar(uint64)
+⇾ [NOT STARTED] Assertion Test: TokenProperties.transferVar(uint256)
+⇾ [NOT STARTED] Assertion Test: VestingProperties.checkVestingCurve(uint256)
+⇾ [NOT STARTED] Assertion Test: VestingProperties.claimGrant(uint256)
+⇾ [NOT STARTED] Assertion Test: VestingProperties.fundGrant(uint64,uint32,uint32)
+⇾ [NOT STARTED] Assertion Test: LiquidityProperties.withdrawCollateral(uint256)
+⇾ [NOT STARTED] Assertion Test: LiquidityProperties.accrueYield(uint64)
+⇾ [NOT STARTED] Assertion Test: LiquidityProperties.depositCollateral(uint64)
+⇾ [NOT STARTED] Assertion Test: StakingProperties.depositStake(uint64,uint8)
+⇾ [NOT STARTED] Assertion Test: StakingProperties.exitStake(uint256)
+⇾ fuzz: elapsed:       3s, calls:       5883 (  1954/sec), seq/s:     60, branches:   1357, corpus:    18, failures: 0/181, gas/s:    173518436
+⇾ fuzz: elapsed:       6s, calls:      11399 (  1827/sec), seq/s:     57, branches:   1357, corpus:    18, failures: 0/354, gas/s:    167804698
+⇾ fuzz: elapsed:       9s, calls:      15378 (  1324/sec), seq/s:     41, branches:   1357, corpus:    18, failures: 0/478, gas/s:    119206689
+⇾ fuzz: elapsed:      12s, calls:      17986 (   869/sec), seq/s:     27, branches:   1357, corpus:    18, failures: 0/560, gas/s:     79175793
+⇾ fuzz: elapsed:      15s, calls:      23513 (  1842/sec), seq/s:     57, branches:   1357, corpus:    18, failures: 0/733, gas/s:    166513037
+⇾ fuzz: elapsed:      18s, calls:      28977 (  1820/sec), seq/s:     56, branches:   1357, corpus:    18, failures: 0/903, gas/s:    164302856
+⇾ fuzz: elapsed:      21s, calls:      33628 (  1549/sec), seq/s:     48, branches:   1357, corpus:    18, failures: 0/1049, gas/s:    140770269
+⇾ fuzz: elapsed:      24s, calls:      39218 (  1862/sec), seq/s:     58, branches:   1357, corpus:    18, failures: 0/1224, gas/s:    170563166
+⇾ fuzz: elapsed:      27s, calls:      45184 (  1987/sec), seq/s:     61, branches:   1357, corpus:    18, failures: 0/1410, gas/s:    180034527
+⇾ Fuzzer stopped, test results follow below ...
+⇾ [PASSED] Assertion Test: LiquidityProperties.accrueYield(uint64)
+⇾ [PASSED] Assertion Test: LiquidityProperties.depositCollateral(uint64)
+⇾ [PASSED] Assertion Test: LiquidityProperties.withdrawCollateral(uint256)
+⇾ [PASSED] Assertion Test: StakingProperties.depositStake(uint64,uint8)
+⇾ [PASSED] Assertion Test: StakingProperties.exitStake(uint256)
+⇾ [PASSED] Assertion Test: TokenProperties.burnVar(uint256)
+⇾ [PASSED] Assertion Test: TokenProperties.mintVar(uint64)
+⇾ [PASSED] Assertion Test: TokenProperties.transferVar(uint256)
+⇾ [PASSED] Assertion Test: VestingProperties.checkVestingCurve(uint256)
+⇾ [PASSED] Assertion Test: VestingProperties.claimGrant(uint256)
+⇾ [PASSED] Assertion Test: VestingProperties.fundGrant(uint64,uint32,uint32)
+⇾ [PASSED] Property Test: LiquidityProperties.property_assetsMatchTokenBalance()
+⇾ [PASSED] Property Test: LiquidityProperties.property_collateralConserved()
+⇾ [PASSED] Property Test: StakingProperties.property_boostedStakeMatchesVotingPower()
+⇾ [PASSED] Property Test: StakingProperties.property_stakeAndPenaltiesBacked()
+⇾ [PASSED] Property Test: TokenProperties.property_tokenSupplyConserved()
+⇾ [PASSED] Property Test: VestingProperties.property_grantFundsConserved()
+⇾ [PASSED] Property Test: VestingProperties.property_grantsFullyBacked()
+⇾ Test summary: 18 test(s) passed, 0 test(s) failed
+⇾ html report(s) saved to: crytic-export\coverage\coverage_report.html
+⇾ lcov report(s) saved to: crytic-export\coverage\lcov.info

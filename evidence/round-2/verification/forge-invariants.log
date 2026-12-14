@@ -1,0 +1,33 @@
+Compiling 42 files with Solc 0.8.26
+Solc 0.8.26 finished in 33.95s
+Compiler run successful!
+
+Ran 3 tests for test/GrantInvariants.t.sol:GrantInvariants
+[PASS] invariant_activeEscrowMatchesUnpaidAllocation() (runs: 96, calls: 4608, reverts: 0)
+
+╭---------------------+-------------+-------+---------+----------╮
+| Contract            | Selector    | Calls | Reverts | Discards |
++================================================================+
+| OpenGrantAccounting | claimGrant  | 1521  | 0       | 0        |
+|---------------------+-------------+-------+---------+----------|
+| OpenGrantAccounting | fundGrant   | 1531  | 0       | 0        |
+|---------------------+-------------+-------+---------+----------|
+| GrantTimeDriver     | advanceTime | 1556  | 0       | 0        |
+╰---------------------+-------------+-------+---------+----------╯
+
+[PASS] invariant_activeReleasesReconcileForEachBeneficiary() (runs: 96, calls: 4608, reverts: 0)
+
+╭---------------------+-------------+-------+---------+----------╮
+| Contract            | Selector    | Calls | Reverts | Discards |
++================================================================+
+| OpenGrantAccounting | claimGrant  | 1521  | 0       | 0        |
+|---------------------+-------------+-------+---------+----------|
+| OpenGrantAccounting | fundGrant   | 1531  | 0       | 0        |
+|---------------------+-------------+-------+---------+----------|
+| GrantTimeDriver     | advanceTime | 1556  | 0       | 0        |
+╰---------------------+-------------+-------+---------+----------╯
+
+[PASS] testFixtureReachesPaidAndEmptyClaimsAcrossBeneficiaries() (gas: 333972)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.71s (3.35s CPU time)
+
+Ran 1 test suite in 1.76s (1.71s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

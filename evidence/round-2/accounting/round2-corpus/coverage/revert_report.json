@@ -1,0 +1,211 @@
+{
+	"contractRevertMetrics": {
+		"LiquidityProperties": {
+			"name": "LiquidityProperties",
+			"functionRevertMetrics": {
+				"accrueYield": {
+					"name": "accrueYield",
+					"totalCalls": 4750,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"depositCollateral": {
+					"name": "depositCollateral",
+					"totalCalls": 3818,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"withdrawCollateral": {
+					"name": "withdrawCollateral",
+					"totalCalls": 4466,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				}
+			}
+		},
+		"OpenGrantAccounting": {
+			"name": "OpenGrantAccounting",
+			"functionRevertMetrics": {
+				"INITIAL_BALANCE": {
+					"name": "INITIAL_BALANCE",
+					"totalCalls": 50,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"claimGrant": {
+					"name": "claimGrant",
+					"totalCalls": 4015,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"expectedEmptyClaims": {
+					"name": "expectedEmptyClaims",
+					"totalCalls": 59,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"fundGrant": {
+					"name": "fundGrant",
+					"totalCalls": 3512,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"funded": {
+					"name": "funded",
+					"totalCalls": 27,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"paid": {
+					"name": "paid",
+					"totalCalls": 49,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"paidClaims": {
+					"name": "paidClaims",
+					"totalCalls": 38,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"participantClaims": {
+					"name": "participantClaims",
+					"totalCalls": 99,
+					"totalReverts": 54,
+					"pct": 0.5454545454545454,
+					"prevPct": 0,
+					"revertReasonMetrics": {
+						"unknown": {
+							"reason": "unknown",
+							"count": 54,
+							"pct": 0.5454545454545454,
+							"prevPct": 0
+						}
+					}
+				},
+				"participants": {
+					"name": "participants",
+					"totalCalls": 130,
+					"totalReverts": 75,
+					"pct": 0.5769230769230769,
+					"prevPct": 0,
+					"revertReasonMetrics": {
+						"unknown": {
+							"reason": "unknown",
+							"count": 75,
+							"pct": 0.5769230769230769,
+							"prevPct": 0
+						}
+					}
+				},
+				"vault": {
+					"name": "vault",
+					"totalCalls": 60,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				}
+			}
+		},
+		"StakingProperties": {
+			"name": "StakingProperties",
+			"functionRevertMetrics": {
+				"depositStake": {
+					"name": "depositStake",
+					"totalCalls": 3232,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"exitStake": {
+					"name": "exitStake",
+					"totalCalls": 3985,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				}
+			}
+		},
+		"TokenProperties": {
+			"name": "TokenProperties",
+			"functionRevertMetrics": {
+				"burnVar": {
+					"name": "burnVar",
+					"totalCalls": 3314,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"mintVar": {
+					"name": "mintVar",
+					"totalCalls": 4377,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"transferVar": {
+					"name": "transferVar",
+					"totalCalls": 3410,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				}
+			}
+		},
+		"VestingProperties": {
+			"name": "VestingProperties",
+			"functionRevertMetrics": {
+				"checkVestingCurve": {
+					"name": "checkVestingCurve",
+					"totalCalls": 204,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"claimGrant": {
+					"name": "claimGrant",
+					"totalCalls": 4100,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				},
+				"fundGrant": {
+					"name": "fundGrant",
+					"totalCalls": 4813,
+					"totalReverts": 0,
+					"pct": 0,
+					"prevPct": 0,
+					"revertReasonMetrics": {}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "component": "general",
+    "errorCode": "2961",
+    "formattedMessage": "Info: BMC: Assertion violation check is safe!\n  --> src/ArithmeticProperties.sol:14:9:\n   |\n14 |         assert(PositionMath.calculatePnL(position, price) == 0);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n",
+    "message": "BMC: Assertion violation check is safe!",
+    "severity": "info",
+    "sourceLocation": {
+      "end": 546,
+      "file": "src/ArithmeticProperties.sol",
+      "start": 491
+    },
+    "type": "Info"
+  },
+  {
+    "component": "general",
+    "errorCode": "2961",
+    "formattedMessage": "Info: BMC: Assertion violation check is safe!\n  --> src/ArithmeticProperties.sol:23:9:\n   |\n23 |         assert(PositionMath.calculatePnL(position, exitPrice) >= 0);\n   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n",
+    "message": "BMC: Assertion violation check is safe!",
+    "severity": "info",
+    "sourceLocation": {
+      "end": 910,
+      "file": "src/ArithmeticProperties.sol",
+      "start": 851
+    },
+    "type": "Info"
+  }
+]

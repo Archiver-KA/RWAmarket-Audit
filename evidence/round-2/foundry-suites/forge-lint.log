@@ -1,0 +1,777 @@
+Compiling 42 files with Solc 0.8.26
+Solc 0.8.26 finished in 323.71ms
+Compiler run successful!
+forge : note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+At line:2 char:38
++ ... 'Continue'; forge lint --offline --out out-lint --cache-path cache-li ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (note[unaliased-...port ".." as X':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ --> src\core\LiquidationEngine.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\libraries\PositionMath.sol:4:8
+  |
+4 | import "../interfaces/core/IVariationalPro.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> src\libraries\PositionMath.sol:22:28
+   |
+22 |             int256 delta = int256(exitPrice) - int256(pos.entryPrice);
+   |                            ^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'int256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> src\libraries\PositionMath.sol:25:53
+   |
+25 |             int256 delta = int256(pos.entryPrice) - int256(exitPrice);
+   |                                                     ^^^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'int256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\margin\MarginEngine.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\margin\MarginEngine.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\margin\MarginEngine.sol:6:8
+  |
+6 | import "../interfaces/margin/IMarginEngine.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\margin\MarginEngine.sol:7:8
+  |
+7 | import "../interfaces/core/IVariationalPro.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\oracles\ChainlinkAdapter.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\oracles\ChainlinkAdapter.sol:5:8
+  |
+5 | import "../interfaces/core/IPriceOracle.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\token\VARToken.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\token\VARToken.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\token\VARToken.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\token\VARToken.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/utils/Pausable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\token\VARToken.sol:27:5
+   |
+27 | /     modifier onlyMinter() {
+28 | |         require(minters[msg.sender], "VAR: not minter");
+29 | |         _;
+30 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+27 ~     modifier onlyMinter() {
+28 +         _onlyMinter();
+29 +         _;
+30 +     }
+31 + 
+32 +     function _onlyMinter() internal {
+33 +         require(minters[msg.sender], "VAR: not minter");
+34 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> src\oracles\ChainlinkAdapter.sol:45:28
+   |
+45 |         price = dec < 18 ? uint256(answer) * (10 ** (18 - dec)) : uint256(answer) / (10 ** (dec - 18));
+   |                            ^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'uint256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+  --> src\oracles\ChainlinkAdapter.sol:45:67
+   |
+45 |         price = dec < 18 ? uint256(answer) * (10 ** (18 - dec)) : uint256(answer) / (10 ** (dec - 18));
+   |                                                                   ^^^^^^^^^^^^^^^
+   |
+   = note: consider disabling this lint if you're certain the cast is safe
+           
+           // casting to 'uint256' is safe because [explain why]
+           // forge-lint: disable-next-line(unsafe-typecast)
+           
+           
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\orders\LimitOrderBook.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\orders\LimitOrderBook.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\orders\LimitOrderBook.sol:6:8
+  |
+6 | import "../interfaces/orders/ILimitOrderBook.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\orders\LimitOrderBook.sol:21:5
+   |
+21 | /     modifier onlyKeeper() {
+22 | |         require(keepers[msg.sender] || msg.sender == owner(), "not keeper");
+23 | |         _;
+24 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+21 ~     modifier onlyKeeper() {
+22 +         _onlyKeeper();
+23 +         _;
+24 +     }
+25 + 
+26 +     function _onlyKeeper() internal {
+27 +         require(keepers[msg.sender] || msg.sender == owner(), "not keeper");
+28 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\rewards\PointsDistributor.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\rewards\PointsDistributor.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\rewards\PointsDistributor.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\rewards\PointsDistributor.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\rewards\PointsDistributor.sol:8:8
+  |
+8 | import "../interfaces/rewards/IPointsDistributor.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[pascal-case-struct]: structs should use PascalCase
+  --> src\interfaces\core\IVariationalPro.sol:35:12
+   |
+35 |     struct RFQQuote {
+   |            ^^^^^^^^ help: consider using: `RfqQuote`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#pascal-case-struct
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\referrals\ReferralRegistry.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vaults\VLPVault.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vaults\VLPVault.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vaults\VLPVault.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vesting\VestingVault.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\governance\VariationalTimelock.sol:30:5
+   |
+30 | /     modifier onlyAdmin() {
+31 | |         require(msg.sender == admin, "Timelock: not admin");
+32 | |         _;
+33 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+30 ~     modifier onlyAdmin() {
+31 +         _onlyAdmin();
+32 +         _;
+33 +     }
+34 + 
+35 +     function _onlyAdmin() internal {
+36 +         require(msg.sender == admin, "Timelock: not admin");
+37 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\VariationalPro.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\VariationalPro.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\VariationalPro.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\governance\VariationalGovernor.sol:4:8
+  |
+4 | import "../interfaces/governance/IVariationalGovernor.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\governance\VariationalGovernor.sol:5:8
+  |
+5 | import "../interfaces/token/IVARStaking.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vaults\VLPVault.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vesting\VestingVault.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vesting\VestingVault.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\rewards\PointsDistributor.sol:21:29
+   |
+21 |     IERC20 public immutable varToken;
+   |                             ^^^^^^^^ help: consider using: `VAR_TOKEN`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\referrals\ReferralRegistry.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\referrals\ReferralRegistry.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\LiquidationEngine.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vesting\VestingVault.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\VariationalPro.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\VariationalPro.sol:8:8
+  |
+8 | import "@openzeppelin/contracts/utils/Pausable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\referrals\ReferralRegistry.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\referrals\ReferralRegistry.sol:8:8
+  |
+8 | import "../interfaces/referrals/IReferralRegistry.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\vesting\VestingVault.sol:30:29
+   |
+30 |     IERC20 public immutable varToken;
+   |                             ^^^^^^^^ help: consider using: `VAR_TOKEN`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\VariationalPro.sol:9:8
+  |
+9 | import "../interfaces/core/IVariationalPro.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+  --> src\core\VariationalPro.sol:10:8
+   |
+10 | import "../interfaces/core/IRFQAggregator.sol";
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+  --> src\core\VariationalPro.sol:11:8
+   |
+11 | import "../libraries/PositionMath.sol";
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\core\VariationalPro.sol:29:39
+   |
+29 |     IERC20           public immutable usdc;
+   |                                       ^^^^ help: consider using: `USDC`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\staking\VARStaking.sol:4:8
+  |
+4 | import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\staking\VARStaking.sol:5:8
+  |
+5 | import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\staking\VARStaking.sol:6:8
+  |
+6 | import "@openzeppelin/contracts/access/Ownable.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\staking\VARStaking.sol:7:8
+  |
+7 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\staking\VARStaking.sol:8:8
+  |
+8 | import "../interfaces/token/IVARStaking.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\LiquidationEngine.sol:6:8
+  |
+6 | import "../interfaces/margin/ILiquidationEngine.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\LiquidationEngine.sol:7:8
+  |
+7 | import "../interfaces/margin/IMarginEngine.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\LiquidationEngine.sol:8:8
+  |
+8 | import "../interfaces/core/IVariationalPro.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\core\LiquidationEngine.sol:9:8
+  |
+9 | import "../interfaces/core/IInsuranceFund.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\governance\VariationalGovernor.sol:6:8
+  |
+6 | import "./VariationalTimelock.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\referrals\ReferralRegistry.sol:21:29
+   |
+21 |     IERC20 public immutable rewardToken; // USDC
+   |                             ^^^^^^^^^^^ help: consider using: `REWARD_TOKEN`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vaults\VLPVault.sol:8:8
+  |
+8 | import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+  --> src\governance\VariationalTimelock.sol:71:26
+   |
+71 |         bytes32 txHash = keccak256(abi.encode(target, value, data, eta));
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[mixed-case-function]: function names should use mixedCase
+   --> src\core\VariationalPro.sol:224:14
+    |
+224 |     function setRFQAggregator(address rfq) external onlyOwner { rfqAggregator = IRFQAggregator(rfq); }
+    |              ^^^^^^^^^^^^^^^^ help: consider using: `setRfqAggregator`
+    |
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#mixed-case-function
+
+note[unaliased-plain-import]: use named imports '{A, B}' or alias 'import ".." as X'
+ --> src\vaults\VLPVault.sol:9:8
+  |
+9 | import "../interfaces/vaults/IVLPVault.sol";
+  |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: https://book.getfoundry.sh/reference/forge/forge-lint#unaliased-plain-import
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\vaults\VLPVault.sol:22:30
+   |
+22 |     IERC20  public immutable asset;
+   |                              ^^^^^ help: consider using: `ASSET`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\staking\VARStaking.sol:25:29
+   |
+25 |     IERC20 public immutable varToken;
+   |                             ^^^^^^^^ help: consider using: `VAR_TOKEN`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\rewards\PointsDistributor.sol:37:5
+   |
+37 | /     modifier onlyKeeper() {
+38 | |         require(isKeeper[msg.sender] || msg.sender == owner(), "Points: not a keeper");
+39 | |         _;
+40 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+37 ~     modifier onlyKeeper() {
+38 +         _onlyKeeper();
+39 +         _;
+40 +     }
+41 + 
+42 +     function _onlyKeeper() internal {
+43 +         require(isKeeper[msg.sender] || msg.sender == owner(), "Points: not a keeper");
+44 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\referrals\ReferralRegistry.sol:33:5
+   |
+33 | /     modifier onlyVariationalPro() {
+34 | |         require(msg.sender == variationalPro, "Referral: not VariationalPro");
+35 | |         _;
+36 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+33 ~     modifier onlyVariationalPro() {
+34 +         _onlyVariationalPro();
+35 +         _;
+36 +     }
+37 + 
+38 +     function _onlyVariationalPro() internal {
+39 +         require(msg.sender == variationalPro, "Referral: not VariationalPro");
+40 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+note[asm-keccak256]: use of inefficient hashing mechanism; consider using inline assembly
+  --> src\governance\VariationalTimelock.sol:79:26
+   |
+79 |         bytes32 txHash = keccak256(abi.encode(target, value, data, eta));
+   |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#asm-keccak256
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\governance\VariationalGovernor.sol:23:35
+   |
+23 |     IVARStaking  public immutable staking;
+   |                                   ^^^^^^^ help: consider using: `STAKING`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+note[screaming-snake-case-immutable]: immutables should use SCREAMING_SNAKE_CASE
+  --> src\governance\VariationalGovernor.sol:24:42
+   |
+24 |     VariationalTimelock public immutable timelock;
+   |                                          ^^^^^^^^ help: consider using: `TIMELOCK`
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#screaming-snake-case-immutable
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src\core\VariationalPro.sol:136:29
+    |
+136 |         int256  settle    = int256(escrowed) + pnl;
+    |                             ^^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'int256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+
+note[unwrapped-modifier-logic]: wrap modifier logic to reduce code size
+  --> src\staking\VARStaking.sol:58:5
+   |
+58 | /     modifier updateReward(address account) {
+59 | |         rewardPerBoostedStored = rewardPerBoostedAccrued();
+60 | |         lastUpdateTime = lastTimeRewardApplicable();
+61 | |         if (account != address(0)) {
+...  |
+65 | |         _;
+66 | |     }
+   | |_____^
+   |
+help: wrap modifier logic to reduce code size
+   |
+58 ~     modifier updateReward(address account) {
+59 +         _updateReward(account);
+60 +         _;
+61 +     }
+62 + 
+63 +     function _updateReward(address account) internal {
+64 +         rewardPerBoostedStored = rewardPerBoostedAccrued();
+65 +         lastUpdateTime = lastTimeRewardApplicable();
+66 +         if (account != address(0)) {
+67 +             rewards[account] = pendingRewards(account);
+68 +             rewardPerBoostedPaid[account] = rewardPerBoostedStored;
+69 +         }
+70 +     }
+   |
+   = help: https://book.getfoundry.sh/reference/forge/forge-lint#unwrapped-modifier-logic
+
+warning[unsafe-typecast]: typecasts that can truncate values should be checked
+   --> src\core\VariationalPro.sol:137:42
+    |
+137 |         uint256 toReturn  = settle > 0 ? uint256(settle) : 0;
+    |                                          ^^^^^^^^^^^^^^^
+    |
+    = note: consider disabling this lint if you're certain the cast is safe
+            
+            // casting to 'uint256' is safe because [explain why]
+            // forge-lint: disable-next-line(unsafe-typecast)
+            
+            
+    = help: https://book.getfoundry.sh/reference/forge/forge-lint#unsafe-typecast
+

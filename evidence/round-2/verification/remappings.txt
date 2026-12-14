@@ -1,0 +1,2 @@
+@openzeppelin/contracts/=lib/openzeppelin-contracts/package/
+forge-std/=lib/forge-std/forge-std-1.9.7/src/
